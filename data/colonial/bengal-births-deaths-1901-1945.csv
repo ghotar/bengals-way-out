@@ -1,0 +1,46 @@
+year,births_male,births_female,deaths_male,deaths_female,births,deaths,population,population_basis,birth_rate,death_rate,source,official_midyear_population,birth_rate_official,death_rate_official
+1901,806527,761058,674637,586765,1567585,1261402,42130818,interpolated between censuses,37.21,29.94,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1902,839704,792427,779387,687269,1632131,1466656,42451715,interpolated between censuses,38.45,34.55,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1903,787868,741401,710264,635973,1529269,1346237,42775056,interpolated between censuses,35.75,31.47,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1904,877116,827682,726990,657167,1704798,1384157,43100860,interpolated between censuses,39.55,32.11,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1905,810318,764617,798743,725269,1574935,1524012,43429146,interpolated between censuses,36.26,35.09,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1906,764143,714493,733002,656914,1478636,1389916,43759932,interpolated between censuses,33.79,31.76,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1907,771220,729764,737786,666477,1500984,1404263,44093238,interpolated between censuses,34.04,31.85,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1908,819474,767337,706296,624825,1586811,1331121,44429082,interpolated between censuses,35.72,29.96,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1909,849575,796814,690156,616217,1646389,1306373,44767485,interpolated between censuses,36.78,29.18,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1910,813978,761826,688930,625229,1575804,1314159,45108464,interpolated between censuses,34.93,29.13,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1911,816742,768446,640328,581252,1585188,1221580,45376238,interpolated between censuses,34.93,26.92,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1912,826081,774254,706649,643130,1600335,1349779,45493474,interpolated between censuses,35.18,29.67,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1913,790289,739632,693289,638579,1529921,1331868,45611013,interpolated between censuses,33.54,29.2,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1914,795357,739924,742218,689071,1535281,1431289,45728856,interpolated between censuses,33.57,31.3,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1915,747159,694469,776244,712323,1441628,1488567,45847003,interpolated between censuses,31.44,32.47,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1916,749247,696345,656177,584844,1445592,1241021,45965455,interpolated between censuses,31.45,27.0,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1917,842029,785844,622509,565000,1627873,1187509,46084214,interpolated between censuses,35.32,25.77,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1918,771313,717822,912838,814493,1489135,1727331,46203279,interpolated between censuses,32.23,37.39,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1919,646397,598995,860950,780161,1245392,1641111,46322652,interpolated between censuses,26.89,35.43,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1920,702666,657247,775842,705770,1359913,1481612,46442334,interpolated between censuses,29.28,31.9,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1921,674791,626210,735638,667392,1301001,1403030,46631144,interpolated between censuses,27.9,30.09,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1922,664469,611145,624299,548947,1275614,1173246,46959229,interpolated between censuses,27.16,24.98,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1923,723508,669903,629632,556159,1393411,1185791,47289622,interpolated between censuses,29.47,25.08,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1924,710933,659181,647403,555841,1370114,1203244,47622339,interpolated between censuses,28.77,25.27,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1925,717330,659767,614736,543737,1377097,1158473,47957397,interpolated between censuses,28.72,24.16,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1926,663588,612792,603602,547595,1276380,1151197,48294813,interpolated between censuses,26.43,23.84,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1927,670251,616612,614685,574685,1286863,1189370,48634603,interpolated between censuses,26.46,24.46,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1928,717586,658094,613394,575621,1375680,1189015,48976783,interpolated between censuses,28.09,24.28,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1929,709145,652133,560834,533429,1361278,1094263,49321371,interpolated between censuses,27.6,22.19,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1930,643885,594046,539260,504996,1237931,1044256,49668383,interpolated between censuses,24.92,21.02,"Census of Bengal 1931, Part I, ch. V, subsidiary table V",,,
+1931,722094,666125,572800,540512,1388219,1113312,50210244,interpolated between censuses,27.65,22.17,Bengal Public Health Report (own year or the next),50046202,27.74,22.25
+1932,691737,636597,,,1328334,1022219,51149276,interpolated between censuses,25.97,19.99,Bengal Public Health Report (own year or the next),50243355,26.44,20.35
+1933,764203,709741,,,1473944,1197885,52105869,interpolated between censuses,28.29,22.99,Bengal Public Health Report (own year or the next),50602842,29.13,23.67
+1934,759722,704798,,,1464520,1176887,53080353,interpolated between censuses,27.59,22.17,Bengal Public Health Report (own year or the next),50837178,28.81,23.15
+1935,848369,785760,,,1634129,1131427,54073061,interpolated between censuses,30.22,20.92,Bengal Public Health Report (own year or the next),51231433,31.9,22.08
+1936,868183,805023,,,1673206,1222724,55084335,interpolated between censuses,30.38,22.2,Bengal Public Health Report (own year or the next),51674916,32.38,23.66
+1937,886461,820589,,,1707050,1232971,56114522,interpolated between censuses,30.42,21.97,Bengal Public Health Report (own year or the next),52195805,32.7,23.62
+1938,788538,732716,674968,640918,1521254,1315886,57163976,interpolated between censuses,26.61,23.02,Bengal Public Health Report (own year or the next),52583541,28.93,25.02
+1939,829317,768334,569534,520996,1597651,1090530,58233056,interpolated between censuses,27.44,18.73,Bengal Public Health Report (own year or the next),52798320,30.26,20.65
+1940,872491,809355,,,1681846,1111082,59322130,interpolated between censuses,28.35,18.73,Bengal Public Health Report (own year or the next),53428560,31.48,20.8
+1941,,,,,1594291,1184850,60059472,"census count, March 1941",26.55,19.73,Bengal Public Health Report (own year or the next),53923180,29.57,21.97
+1942,,,,,1448299,1222164,60525042,"official mid-year estimate, on the 1941 census",23.93,20.19,Bengal Public Health Report (own year or the next),,,
+1943,600591,550965,,,1151556,1908622,60639543,"official mid-year estimate, on the 1941 census",18.99,31.47,Bengal Public Health Report (own year or the next),,,
+1944,503106,454104,,,957210,1726870,59342612,worked back from the printed death rate (29.1),16.13,29.1,Bengal Public Health Report (own year or the next),,,
+1945,,,,,1301314,1238133,59006291,"official mid-year estimate, on the 1941 census",22.05,20.98,Bengal Public Health Report (own year or the next),,,

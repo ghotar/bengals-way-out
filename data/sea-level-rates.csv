@@ -1,0 +1,13 @@
+region,gauge,first_year,last_year,mm_per_year,plus_minus,source
+Thailand,"Bangkok river mouth (Fort Phrachula Chomklao)",1940,2018,14.88,,Jaroenongard 2021 doi:10.3390/w13121702
+Thailand,Ko Mattaphon,1992,2024,4.80,1.22,PSMSL trends table station 1792
+Thailand,Ko Lak,1940,2024,2.65,1.00,PSMSL trends table station 174
+Thailand,Ko Sichang,1940,2002,1.07,0.34,PSMSL trends table station 449
+West Bengal,Diamond Harbour,1948,2015,3.73,0.53,PSMSL trends table station 543
+West Bengal,Haldia,1971,2023,2.62,0.47,PSMSL trends table station 1270
+West Bengal,Gangra,1974,2006,1.27,0.90,PSMSL trends table station 1369
+West Bengal,Sagar,1937,1987,-2.05,1.85,PSMSL trends table station 417
+Bangladesh,Hiron Point,1983,2003,3.86,2.41,PSMSL trends table station 1451
+Bangladesh,"Lower Ganges plain, gauge average",1968,2012,3.6,1.8,Becker 2020 doi:10.1073/pnas.1912921117 region 3
+Bangladesh,"Sundarbans side, gauge average",1968,2012,2.7,1.3,Becker 2020 region 2
+Bangladesh,"Chittagong coast, gauge average",1968,2012,1.3,1.4,Becker 2020 region 6

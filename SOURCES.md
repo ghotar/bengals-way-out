@@ -1,0 +1,27 @@
+# Sources and terms
+
+The license of this folder covers our code and our own work. The underlying figures stay under the terms of their sources. Please credit them.
+
+| Source | Used for | Terms |
+|---|---|---|
+| Kummu and others, Zenodo 10.5281/zenodo.18429133 | District income | CC BY 4.0 |
+| Maddison Project Database 2023, 10.34894/INZBF2 | Income since 1950 | CC BY 4.0 |
+| FAOSTAT | Fertilizer, land, livestock, methane, irrigation | CC BY 4.0, unless a dataset says otherwise |
+| World Bank Open Data | Income, births, trade, air, savings | See the World Bank terms of use for datasets |
+| Our World in Data | Energy, land use, solar, body mass, population | Its own work is CC BY. The original sources keep their terms: Energy Institute, U.S. EIA, HYDE, IRENA, Ember, Global Carbon Project, NCD-RisC, UN |
+| UNICEF, CME_SUBNATIONAL | Child deaths, two districts | Reposting needs permission. Not included; `fetch.py` downloads it from UNICEF |
+| Natural Earth | Map outline | Public domain |
+| UN World Urbanization Prospects | City sizes | See the UN terms |
+| PSMSL; Becker and others 2020; Jaroenongard 2021 | Sea level | Cite the papers and PSMSL |
+| National censuses, partly through Wikipedia, citypopulation.de and statoids.com | District populations | Cite the census |
+| Digital South Asia Library, Statistical Abstracts of British India | Some cleaned colonial tables | No license found for the spreadsheets. Not included; see https://dsal.uchicago.edu/statistics/ |
+| Bengal census and public health reports, Internet Archive scans | Cleaned colonial tables | Historical government reports |
+
+`data/main-page-series.csv` also holds figures from India's Sample Registration System, national health surveys, the Vanhanen index and state records. Cite those sources, not this folder, for a single figure.
+
+**Fertilizer in West Bengal before 1980** (in `data/main-page-series.csv`)
+
+- 1964 to 1974 are state totals of N, P and K, from Table 8 of the World Bank's *Eastern Region Foodgrain Production Review: West Bengal* (1976), divided by the net farmland in its Table 10. The report gives net farmland only to 1967-68 and says it barely grew after that, so later years use the 1967-68 area. Tea and other plantation crops are left out.
+- The report's total for 1969-70 (55,467 tons) does not match its parts, which add up to 65,467. We used the parts.
+- 1961 to 1963 and 1975 to 1979 are still estimates from India's average, scaled to meet the state's 1980 figure. They run too high in most years we could check. The jump from 22.9 in 1974 to 32.7 in 1975 is where the two sources meet, not a real rise.
+- "Both Bengals" uses the same state figures, mixed with Bangladesh's.

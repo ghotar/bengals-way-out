@@ -1,0 +1,206 @@
+district,year,births,deaths,printed_base_population,birth_rate_calculated_on_printed_base,death_rate_calculated_on_printed_base,population_that_year,birth_rate,death_rate,count_type,note,source
+24 Parganas,1901,57576,48194,2078359,27.7,23.19,2088412,27.57,23.08,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+24 Parganas,1902,65094,62480,2078359,31.32,30.06,2118862,30.72,29.49,printed count,"digit checked by rate, not on page scan","Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+24 Parganas,1903,66901,64799,2078359,32.19,31.18,2149756,31.12,30.14,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+24 Parganas,1904,69657,58528,2078359,33.52,28.16,2181101,31.94,26.83,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+24 Parganas,1905,68647,60477,2078359,33.03,29.1,2212903,31.02,27.33,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+24 Parganas,1906,64111,59214,2078359,30.85,28.49,2245168,28.56,26.37,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+24 Parganas,1907,63952,66974,2078359,30.77,32.22,2277904,28.07,29.4,printed count,"digit checked by rate, not on page scan","Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+24 Parganas,1908,66949,54952,2078359,32.21,26.44,2311118,28.97,23.78,printed count,"digit checked by rate, not on page scan","Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+24 Parganas,1909,73037,44492,2078359,35.14,21.41,2344815,31.15,18.97,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+24 Parganas,1910,68607,46938,2078359,33.01,22.58,2379004,28.84,19.73,printed count,"digit checked by rate, not on page scan","Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+24 Parganas,1911,75869,56260,2434104,31.17,23.11,2439944,31.09,23.06,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+24 Parganas,1912,72024,68075,2434104,29.59,27.97,2457550,29.31,27.7,printed count,"digit checked by rate, not on page scan","Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+24 Parganas,1913,63217,60425,2434104,25.97,24.82,2475283,25.54,24.41,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+24 Parganas,1914,68574,57905,2434104,28.17,23.79,2493144,27.51,23.23,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+24 Parganas,1915,62766,66481,2434104,25.79,27.31,2511133,25.0,26.47,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+24 Parganas,1916,63560,59650,2434104,26.11,24.51,2529252,25.13,23.58,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+24 Parganas,1917,70413,47858,2434104,28.93,19.66,2547503,27.64,18.79,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+24 Parganas,1918,66000,69001,2434104,27.11,28.35,2565884,25.72,26.89,printed count,"digit checked by rate, not on page scan","Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+24 Parganas,1919,54719,81184,2434104,22.48,33.35,2584399,21.17,31.41,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+24 Parganas,1920,56708,81168,2434104,23.3,33.35,2603047,21.79,31.18,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+24 Parganas,1924,54585,59503,2458792,22.2,24.2,2538814,21.5,23.44,printed rate x printed population,,Bengal Public Health Report
+24 Parganas,1925,60486,54831,2458792,24.6,22.3,2563325,23.6,21.39,printed rate x printed population,,Bengal Public Health Report
+24 Parganas,1926,61207,61886,2458792,24.89,25.17,2588073,23.65,23.91,printed count,,Bengal Public Health Report
+24 Parganas,1927,53740,59226,2458792,21.86,24.09,2613059,20.57,22.67,printed count,,Bengal Public Health Report
+24 Parganas,1928,64912,55323,2458792,26.4,22.5,2638286,24.6,20.97,printed rate x printed population,,Bengal Public Health Report
+24 Parganas,1929,70567,47946,2458792,28.7,19.5,2663757,26.49,18.0,printed rate x printed population,,Bengal Public Health Report
+24 Parganas,1930,63437,44996,2458792,25.8,18.3,2689474,23.59,16.73,printed rate x printed population,,Bengal Public Health Report
+24 Parganas,1931,72013,45701,2769746,26.0,16.5,2793374,25.78,16.36,printed rate x printed population,,Bengal Public Health Report
+24 Parganas,1932,67582,45701,2769746,24.4,16.5,2865476,23.58,15.95,printed rate x printed population,death rate: reading uncertain,Bengal Public Health Report
+24 Parganas,1933,69798,42654,2769746,25.2,15.4,2939439,23.75,14.51,printed rate x printed population,,Bengal Public Health Report
+24 Parganas,1934,75891,50686,2769746,27.4,18.3,3015311,25.17,16.81,printed rate x printed population,,Bengal Public Health Report
+24 Parganas,1935,83646,53733,2769746,30.2,19.4,3093141,27.04,17.37,printed rate x printed population,,Bengal Public Health Report
+24 Parganas,1936,75614,59550,2769746,27.3,21.5,3172980,23.83,18.77,printed rate x printed population,,Bengal Public Health Report
+24 Parganas,1937,75614,54564,2769746,27.3,19.7,3254880,23.23,16.76,printed rate x printed population,,Bengal Public Health Report
+24 Parganas,1938,68690,55672,2769746,24.8,20.1,3338894,20.57,16.67,printed rate x printed population,,Bengal Public Health Report
+24 Parganas,1939,82261,45701,2769746,29.7,16.5,3425077,24.02,13.34,printed rate x printed population,,Bengal Public Health Report
+24 Parganas,1940,86739,45757,2769746,31.32,16.52,3513484,24.69,13.02,printed count,,Bengal Public Health Report
+24 Parganas,1941,85530,54441,2769746,30.88,19.66,3573686,23.93,15.23,printed count,,Bengal Public Health Report
+24 Parganas,1942,77426,45860,3580860,21.62,12.81,3580860,21.62,12.81,printed count,,Bengal Public Health Report
+24 Parganas,1943,60862,87180,3603873,16.89,24.19,3603873,16.89,24.19,printed count,,Bengal Public Health Report
+24 Parganas,1945,61160,54709,3534939,17.3,15.48,3534939,17.3,15.48,printed count,,Bengal Public Health Report
+Birbhum,1901,34401,23089,902280,38.13,25.59,903364,38.08,25.56,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1902,34367,24117,902280,38.09,26.73,906625,37.91,26.6,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1903,33722,24882,902280,37.37,27.58,909897,37.06,27.35,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1904,36768,26156,902280,40.75,28.99,913182,40.26,28.64,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1905,30918,29876,902280,34.27,33.11,916478,33.74,32.6,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1906,27711,36040,902280,30.71,39.94,919786,30.13,39.18,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1907,30401,44909,902280,33.69,49.77,923106,32.93,48.65,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1908,25956,44117,902280,28.77,48.9,926438,28.02,47.62,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1909,31855,25397,902280,35.31,28.15,929782,34.26,27.32,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1910,36052,24879,902280,39.96,27.57,933138,38.64,26.66,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1911,34687,27499,935473,37.08,29.4,932398,37.2,29.49,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1912,32109,32288,935473,34.32,34.52,923232,34.78,34.97,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1913,33419,30819,935473,35.72,32.94,914156,36.56,33.71,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1914,32379,43702,935473,34.61,46.72,905170,35.77,48.28,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1915,22598,41649,935473,24.16,44.52,896272,25.21,46.47,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1916,31276,30703,935473,33.43,32.82,887461,35.24,34.6,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1917,35405,24568,935473,37.85,26.26,878738,40.29,27.96,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1918,32338,46418,935473,34.57,49.62,870099,37.17,53.35,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1919,22174,58252,935473,23.7,62.27,861546,25.74,67.61,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1920,25836,40876,935473,27.62,43.7,853077,30.29,47.92,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1924,31784,24241,847570,37.5,28.6,878234,36.19,27.6,printed rate x printed population,death rate: reading uncertain,Bengal Public Health Report
+Birbhum,1925,37039,21104,847570,43.7,24.9,887648,41.73,23.78,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1926,35427,24788,847570,41.8,29.25,897163,39.49,27.63,printed count,,Bengal Public Health Report
+Birbhum,1927,31036,24663,847570,36.62,29.1,906780,34.23,27.2,printed count,,Bengal Public Health Report
+Birbhum,1928,31784,25088,847570,37.5,29.6,916500,34.68,27.37,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1929,35259,21698,847570,41.6,25.6,926324,38.06,23.42,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1930,34920,24325,847570,41.2,28.7,936253,37.3,25.98,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1931,35723,27858,947554,37.7,29.4,950751,37.57,29.3,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1932,31459,27100,947554,33.2,28.6,960408,32.76,28.22,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1933,38186,29753,947554,40.3,31.4,970163,39.36,30.67,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1934,30701,31459,947554,32.4,33.2,980017,31.33,32.1,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1935,35533,24542,947554,37.5,25.9,989971,35.89,24.79,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1936,37523,23120,947554,39.6,24.4,1000026,37.52,23.12,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1937,35628,24731,947554,37.6,26.1,1010183,35.27,24.48,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1938,34112,28616,947554,36.0,30.2,1020444,33.43,28.04,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1939,30890,29185,947554,32.6,30.8,1030808,29.97,28.31,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1940,34761,22246,947554,36.68,23.48,1041278,33.38,21.36,printed count,,Bengal Public Health Report
+Birbhum,1941,36014,23173,947554,38.01,24.46,1048317,34.35,22.1,printed count,,Bengal Public Health Report
+Birbhum,1942,37098,22840,1064725,34.84,21.45,1064725,34.84,21.45,printed count,,Bengal Public Health Report
+Birbhum,1943,33221,40489,1078642,30.8,37.54,1078642,30.8,37.54,printed count,,Bengal Public Health Report
+Birbhum,1945,24626,29947,1043933,23.59,28.69,1043933,23.59,28.69,printed count,,Bengal Public Health Report
+Dacca,1901,105890,73010,2649522,39.97,27.56,2659488,39.82,27.45,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Dacca,1902,110860,86191,2649522,41.84,32.53,2689611,41.22,32.05,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Dacca,1903,101050,77515,2649522,38.14,29.26,2720075,37.15,28.5,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Dacca,1904,113260,95637,2644435,42.83,36.17,2745603,41.25,34.83,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Dacca,1905,109703,97636,2644435,41.48,36.92,2776702,39.51,35.16,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Dacca,1906,98653,81784,2644435,37.31,30.93,2808153,35.13,29.12,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Dacca,1907,98035,63835,2644435,37.07,24.14,2839960,34.52,22.48,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Dacca,1908,115523,63737,2644435,43.69,24.1,2872127,40.22,22.19,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Dacca,1909,112521,86030,2644435,42.55,32.53,2904659,38.74,29.62,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Dacca,1910,100731,81627,2644435,38.09,30.87,2937559,34.29,27.79,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Dacca,1911,103551,67599,2960402,34.98,22.83,2968213,34.89,22.77,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Dacca,1912,103240,80802,2960402,34.87,27.29,2991768,34.51,27.01,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Dacca,1913,100470,89590,2960402,33.94,30.26,3015510,33.32,29.71,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Dacca,1914,94583,98173,2960402,31.95,33.16,3039441,31.12,32.3,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Dacca,1915,91116,89879,2960402,30.78,30.36,3063562,29.74,29.34,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Dacca,1916,99218,63672,2960402,33.52,21.51,3087874,32.13,20.62,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Dacca,1917,113192,63554,2960402,38.24,21.47,3112379,36.37,20.42,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Dacca,1918,108354,98283,2960402,36.6,33.2,3137079,34.54,31.33,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Dacca,1919,90418,82407,2960402,30.54,27.84,3161974,28.6,26.06,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Dacca,1920,92034,86309,2960402,31.09,29.15,3187067,28.88,27.08,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Dacca,1924,90653,70959,3125967,29.0,22.7,3214641,28.2,22.07,printed rate x printed population,,Bengal Public Health Report
+Dacca,1925,82526,64395,3125967,26.4,20.6,3241731,25.46,19.86,printed rate x printed population,,Bengal Public Health Report
+Dacca,1926,81272,62270,3125967,26.0,19.92,3269049,24.86,19.05,printed count,,Bengal Public Health Report
+Dacca,1927,83595,61170,3125967,26.74,19.57,3296597,25.36,18.56,printed count,,Bengal Public Health Report
+Dacca,1928,94717,76274,3125967,30.3,24.4,3324377,28.49,22.94,printed rate x printed population,,Bengal Public Health Report
+Dacca,1929,86589,69084,3125967,27.7,22.1,3352392,25.83,20.61,printed rate x printed population,,Bengal Public Health Report
+Dacca,1930,84089,66583,3125967,26.9,21.3,3380642,24.87,19.7,printed rate x printed population,,Bengal Public Health Report
+Dacca,1931,89590,78949,3432577,26.1,23.0,3455851,25.92,22.85,printed rate x printed population,,Bengal Public Health Report
+Dacca,1932,88217,59727,3432577,25.7,17.4,3526625,25.01,16.94,printed rate x printed population,,Bengal Public Health Report
+Dacca,1933,96799,74487,3432577,28.2,21.7,3598849,26.9,20.7,printed rate x printed population,,Bengal Public Health Report
+Dacca,1934,101261,69338,3432577,29.5,20.2,3672551,27.57,18.88,printed rate x printed population,,Bengal Public Health Report
+Dacca,1935,119797,64876,3432577,34.9,18.9,3747763,31.96,17.31,printed rate x printed population,,Bengal Public Health Report
+Dacca,1936,124603,89590,3432577,36.3,26.1,3824516,32.58,23.43,printed rate x printed population,,Bengal Public Health Report
+Dacca,1937,127005,87874,3432577,37.0,25.6,3902840,32.54,22.52,printed rate x printed population,,Bengal Public Health Report
+Dacca,1938,109156,96799,3432577,31.8,28.2,3982768,27.41,24.3,printed rate x printed population,,Bengal Public Health Report
+Dacca,1939,113962,65562,3432577,33.2,19.1,4064333,28.04,16.13,printed rate x printed population,,Bengal Public Health Report
+Dacca,1940,122455,68520,3432577,35.67,19.96,4147568,29.52,16.52,printed count,,Bengal Public Health Report
+Dacca,1941,121216,69810,3432577,35.31,20.34,4204003,28.83,16.61,printed count,,Bengal Public Health Report
+Dacca,1942,102468,93726,4263751,24.03,21.98,4263751,24.03,21.98,printed count,,Bengal Public Health Report
+Dacca,1943,68387,148923,4273736,16.0,34.85,4273736,16.0,34.85,printed count,,Bengal Public Health Report
+Dacca,1945,92130,72213,4108083,22.43,17.58,4108083,22.43,17.58,printed count,,Bengal Public Health Report
+Khulna,1901,51829,35361,1253043,41.36,28.22,1256688,41.24,28.14,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Khulna,1902,55099,41244,1253043,43.97,32.92,1267687,43.46,32.53,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Khulna,1903,49673,41911,1253043,39.64,33.45,1278782,38.84,32.77,printed count,"digit checked by rate, not on page scan","Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Khulna,1904,53394,41373,1253043,42.61,33.02,1289975,41.39,32.07,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Khulna,1905,52013,43096,1253043,41.51,34.39,1301265,39.97,33.12,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Khulna,1906,45843,46942,1253043,36.59,37.46,1312654,34.92,35.76,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Khulna,1907,50687,41005,1253043,40.45,32.72,1324143,38.28,30.97,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Khulna,1908,50374,37468,1253043,40.2,29.9,1335732,37.71,28.05,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Khulna,1909,49409,39500,1253043,39.43,31.52,1347423,36.67,29.32,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Khulna,1910,43286,40517,1253043,34.54,32.33,1359216,31.85,29.81,printed count,"digit checked by rate, not on page scan","Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Khulna,1911,51429,32417,1366766,37.63,23.72,1369705,37.55,23.67,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Khulna,1912,53984,41156,1366766,39.5,30.11,1378561,39.16,29.85,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Khulna,1913,48045,35177,1366766,35.15,25.74,1387474,34.63,25.35,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Khulna,1914,55508,32643,1366766,40.61,23.88,1396444,39.75,23.38,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Khulna,1915,50405,40198,1366766,36.88,29.41,1405473,35.86,28.6,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Khulna,1916,44960,39678,1366766,32.9,29.03,1414560,31.78,28.05,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Khulna,1917,48651,34930,1366766,35.6,25.56,1423705,34.17,24.53,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Khulna,1918,50298,45750,1366766,36.8,33.47,1432910,35.1,31.93,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Khulna,1919,37944,56360,1366766,27.76,41.24,1442174,26.31,39.08,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Khulna,1920,35097,48233,1366766,25.68,35.29,1451498,24.18,33.23,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Khulna,1924,42865,34728,1453034,29.5,23.9,1503132,28.52,23.1,printed rate x printed population,,Bengal Public Health Report
+Khulna,1925,42719,34582,1453034,29.4,23.8,1518496,28.13,22.77,printed rate x printed population,,Bengal Public Health Report
+Khulna,1926,39994,36397,1453034,27.52,25.05,1534017,26.07,23.73,printed count,,Bengal Public Health Report
+Khulna,1927,38831,40840,1453034,26.72,28.11,1549696,25.06,26.35,printed count,,Bengal Public Health Report
+Khulna,1928,46788,32693,1453034,32.2,22.5,1565535,29.89,20.88,printed rate x printed population,,Bengal Public Health Report
+Khulna,1929,46352,37924,1453034,31.9,26.1,1581537,29.31,23.98,printed rate x printed population,,Bengal Public Health Report
+Khulna,1930,37488,28334,1453034,25.8,19.5,1597702,23.46,17.73,printed rate x printed population,,Bengal Public Health Report
+Khulna,1931,47321,34800,1626148,29.1,21.4,1635758,28.93,21.27,printed rate x printed population,,Bengal Public Health Report
+Khulna,1932,40816,33499,1626148,25.1,20.6,1664932,24.52,20.12,printed rate x printed population,,Bengal Public Health Report
+Khulna,1933,40491,33336,1626148,24.9,20.5,1694626,23.89,19.67,printed rate x printed population,,Bengal Public Health Report
+Khulna,1934,42442,31710,1626148,26.1,19.5,1724849,24.61,18.38,printed rate x printed population,,Bengal Public Health Report
+Khulna,1935,47484,33499,1626148,29.2,20.6,1755612,27.05,19.08,printed rate x printed population,,Bengal Public Health Report
+Khulna,1936,48622,33011,1626148,29.9,20.3,1786923,27.21,18.47,printed rate x printed population,,Bengal Public Health Report
+Khulna,1937,46345,34149,1626148,28.5,21.0,1818792,25.48,18.78,printed rate x printed population,,Bengal Public Health Report
+Khulna,1938,39190,30734,1626148,24.1,18.9,1851230,21.17,16.6,printed rate x printed population,,Bengal Public Health Report
+Khulna,1939,44719,26181,1626148,27.5,16.1,1884247,23.73,13.89,printed rate x printed population,,Bengal Public Health Report
+Khulna,1940,49825,35168,1626148,30.64,21.63,1917852,25.98,18.34,printed count,,Bengal Public Health Report
+Khulna,1941,50898,32821,1626148,31.3,20.18,1940588,26.23,16.91,printed count,,Bengal Public Health Report
+Khulna,1942,47664,35662,1966299,24.24,18.14,1966299,24.24,18.14,printed count,,Bengal Public Health Report
+Khulna,1943,39042,43726,1973072,19.79,22.16,1973072,19.79,22.16,printed count,,Bengal Public Health Report
+Khulna,1945,46932,34440,1965144,23.88,17.53,1965144,23.88,17.53,printed count,,Bengal Public Health Report
+Malda,1901,37789,26475,884030,42.75,29.95,888121,42.55,29.81,printed count,"digit checked by rate, not on page scan","Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Malda,1902,41800,29883,884030,47.28,33.8,900507,46.42,33.18,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Malda,1903,39310,30750,884030,44.47,34.78,913066,43.05,33.68,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Malda,1904,45698,33838,884030,51.69,38.28,925800,49.36,36.55,printed count,"digit checked by rate, not on page scan","Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Malda,1905,42696,38798,884030,48.3,43.89,938711,45.48,41.33,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Malda,1906,39204,37329,884030,44.35,42.23,951803,41.19,39.22,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Malda,1907,36546,37560,884030,41.34,42.49,965077,37.87,38.92,printed count,"digit checked by rate, not on page scan","Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Malda,1908,38665,26785,884030,43.74,30.3,978537,39.51,27.37,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Malda,1909,45982,26066,884030,52.01,29.49,992184,46.34,26.27,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Malda,1910,44274,27940,884030,50.08,31.61,1006021,44.01,27.77,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Malda,1911,41505,38173,1004159,41.33,38.01,1003724,41.35,38.03,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Malda,1912,36512,43541,1004159,36.36,43.36,1002419,36.42,43.44,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Malda,1913,39566,35603,1004159,39.4,35.46,1001116,39.52,35.56,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Malda,1914,39292,42506,1004159,39.13,42.33,999815,39.3,42.51,printed count,"digit checked by rate, not on page scan","Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Malda,1915,33887,40813,1004159,33.75,40.64,998515,33.94,40.87,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Malda,1916,37637,32490,1004159,37.48,32.36,997217,37.74,32.58,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Malda,1917,43181,31622,1004159,43.0,31.49,995921,43.36,31.75,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Malda,1918,34340,43468,1004159,34.2,43.29,994627,34.53,43.7,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Malda,1919,30597,39142,1004159,30.47,38.98,993334,30.8,39.4,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Malda,1920,32885,30975,1004159,32.75,30.85,992043,33.15,31.22,printed count,"count read on the page scan; the book prints a birth rate of 30.5, which does not match this count (32.7)","Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Malda,1924,29570,23065,985665,30.0,23.4,998962,29.6,23.09,printed rate x printed population,,Bengal Public Health Report
+Malda,1925,39919,28584,985665,40.5,29.0,1002986,39.8,28.5,printed rate x printed population,,Bengal Public Health Report
+Malda,1926,29167,28296,985665,29.59,28.71,1007026,28.96,28.1,printed count,,Bengal Public Health Report
+Malda,1927,33704,28634,985665,34.19,29.05,1011083,33.33,28.32,printed count,,Bengal Public Health Report
+Malda,1928,32921,27204,985665,33.4,27.6,1015155,32.43,26.8,printed rate x printed population,,Bengal Public Health Report
+Malda,1929,32231,28190,985665,32.7,28.6,1019244,31.62,27.66,printed rate x printed population,,Bengal Public Health Report
+Malda,1930,27106,31738,985665,27.5,32.2,1023350,26.49,31.01,printed rate x printed population,,Bengal Public Health Report
+Malda,1931,31613,30875,1053766,30.0,29.3,1059244,29.84,29.15,printed rate x printed population,,Bengal Public Health Report
+Malda,1932,30875,22340,1053766,29.3,21.2,1075851,28.7,20.76,printed rate x printed population,,Bengal Public Health Report
+Malda,1933,35407,25817,1053766,33.6,24.5,1092717,32.4,23.63,printed rate x printed population,,Bengal Public Health Report
+Malda,1934,26028,23077,1053766,24.7,21.9,1109848,23.45,20.79,printed rate x printed population,,Bengal Public Health Report
+Malda,1935,35090,20865,1053766,33.3,19.8,1127248,31.13,18.51,printed rate x printed population,,Bengal Public Health Report
+Malda,1936,37409,21708,1053766,35.5,20.6,1144920,32.67,18.96,printed rate x printed population,,Bengal Public Health Report
+Malda,1937,37409,21602,1053766,35.5,20.5,1162870,32.17,18.58,printed rate x printed population,,Bengal Public Health Report
+Malda,1938,26133,20022,1053766,24.8,19.0,1181101,22.13,16.95,printed rate x printed population,,Bengal Public Health Report
+Malda,1939,28136,18546,1053766,26.7,17.6,1199618,23.45,15.46,printed rate x printed population,,Bengal Public Health Report
+Malda,1940,25930,16517,1053766,24.61,15.67,1218425,21.28,13.56,printed count,,Bengal Public Health Report
+Malda,1941,21525,14523,1053766,20.43,13.78,1231126,17.48,11.8,printed count,,Bengal Public Health Report
+Malda,1942,17313,9012,1242295,13.94,7.25,1242295,13.94,7.25,printed count,,Bengal Public Health Report
+Malda,1943,12925,16167,1248297,10.35,12.95,1248297,10.35,12.95,printed count,,Bengal Public Health Report
+Malda,1945,28897,27909,1228984,23.51,22.71,1228984,23.51,22.71,printed count,,Bengal Public Health Report

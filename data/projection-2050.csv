@@ -1,0 +1,7 @@
+region,gauge,psmsl_id,scenario,year,with_land_movement_mm_p17,with_land_movement_mm_p50,with_land_movement_mm_p83,sea_only_mm_p17,sea_only_mm_p50,sea_only_mm_p83
+Thailand,Bangkok river mouth,444,SSP2-4.5,2050,665,726,793,144,199,263
+Thailand,Ko Sichang,449,SSP2-4.5,2050,122,187,257,146,201,266
+West Bengal,Diamond Harbour,543,SSP2-4.5,2050,175,236,301,122,174,235
+West Bengal,Haldia,1270,SSP2-4.5,2050,156,226,301,122,174,236
+Bangladesh,Khepupara,1454,SSP2-4.5,2050,339,429,526,125,178,238
+Bangladesh,Hiron Point,1451,SSP2-4.5,2050,143,233,331,125,178,238

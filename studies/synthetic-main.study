@@ -1,0 +1,7 @@
+title = West Bengal income against a mix of Java, Bangladesh and two Thai regions
+task = synthetic
+data = ../six-places/data/income-main.csv
+time = year
+target = West Bengal
+donors = Bangladesh, Java, Central Thailand, Northeast Thailand
+change = 1967

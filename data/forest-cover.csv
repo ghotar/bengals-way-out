@@ -1,0 +1,42 @@
+region,year,forest_pct_of_area,method_series
+Bangladesh,1930,15.7,a
+Bangladesh,2014,9.5,a
+Bangladesh,1976,12.11,b
+Bangladesh,2000,9.02,b
+Bangladesh,2010,9.84,b
+Thailand,1961,53.33,a
+Thailand,1973,43.21,a
+Thailand,1976,38.67,a
+Thailand,1978,34.15,a
+Thailand,1982,30.52,a
+Thailand,1985,29.4,a
+Thailand,1988,28.03,a
+Thailand,1991,26.64,a
+Thailand,1995,25.62,a
+Thailand,1998,25.28,a
+Thailand,2000,33.15,b
+Thailand,2004,32.66,b
+Thailand,2006,30.92,b
+Thailand,2013,31.57,b
+Thailand,2014,31.62,b
+Thailand,2015,31.6,b
+Thailand,2016,31.58,b
+Thailand,2017,31.58,b
+Thailand,2018,31.68,b
+Thailand,2019,31.68,b
+Thailand,2020,31.64,b
+Thailand,2021,31.59,b
+Thailand,2022,31.57,b
+Thailand,2023,31.47,b
+Thailand,2024,31.46,b
+West Bengal,1987,9.5,a
+West Bengal,1989,9.03,a
+West Bengal,1991,9.03,a
+West Bengal,1993,9.22,a
+West Bengal,1995,9.32,a
+West Bengal,1997,9.41,a
+West Bengal,1999,9.42,a
+West Bengal,2004,15.52,b
+West Bengal,2017,18.98,b
+West Bengal,2019,19.04,b
+West Bengal,2021,18.96,b

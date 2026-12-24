@@ -1,0 +1,27 @@
+West Bengal income against a mix of Java, Bangladesh and two Thai regions
+
+A mix of other places that tracked West Bengal before 1967:
+  Bangladesh                12.0%
+  Java                      73.8%
+  Central Thailand          12.6%
+  Northeast Thailand         1.6%
+    time     actual        mix        gap
+    1950     1485.0     1439.9       45.1
+    1955     1586.0     1624.4      -38.4
+    1960     1734.0     1682.5       51.5
+    1965     1672.0     1711.6      -39.6
+    1970     1782.0     2032.0     -250.0
+    1975     1705.0     2423.3     -718.3
+    1980     1629.0     3198.1    -1569.1
+    1985     1715.0     3676.7    -1961.7
+    1990     1899.0     5171.9    -3272.9
+    1995     2335.0     7046.9    -4711.9
+    2000     2942.0     6795.5    -3853.5
+    2005     3422.0     8216.5    -4794.5
+    2010     4295.0    10146.3    -5851.3
+    2015     5389.0    12162.1    -6773.1
+    2020     5997.0    13602.5    -7605.5
+    2025     8458.0    16196.6    -7738.6
+Mean gap from 1967 on: -3891.76.
+Typical miss before the change: 52.3. A later gap no larger than this means nothing.
+WARNING: with 4 donors this is a description, not a test.
