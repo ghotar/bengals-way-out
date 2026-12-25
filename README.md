@@ -21,7 +21,7 @@ The rebuilt page has no Colonial records tab. Sources revise their data, so a la
 - `chart-data.json`: the numbers behind the charts
 - `data/`: tables made for this project, from published figures and our estimates
 - `data/colonial/`: cleaned Bengal records, 1863 to 1945, with their own notes
-- `build/`: the code. `page.py` holds the story, `lanka.py` the Sri Lanka tab, `growth.py` and `growth.js` the Marriage and growth tab, `weekly.py`, `weekly.js` and `weekly-heads.json` The Weekly tab, `tabs.py` the Methods, Code guide and References tabs, and `figs.js` the charts
+- `build/`: the code. `page.py` holds the story, `bolpur.py` the From Bolpur tab, `lanka.py` the Sri Lanka tab, `growth.py` and `growth.js` the Marriage and growth tab, `weekly.py`, `weekly.js` and `weekly-heads.json` The Weekly tab, `tabs.py` the Methods, Code guide and References tabs, and `figs.js` the charts
 - `tools/jstor-titles/`: a Rust program that finds papers by title in JSTOR's metadata file. The page does not need it. JSTOR's file and the lists made from it are not here
 - `studies/`, `results/`: the weighted-mix comparison.
 

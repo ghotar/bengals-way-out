@@ -1,0 +1,42 @@
+district,year,births,deaths,printed_base_population,birth_rate_calculated_on_printed_base,death_rate_calculated_on_printed_base,population_that_year,birth_rate,death_rate,count_type,note,source
+Birbhum,1901,34401,23089,902280,38.13,25.59,903364,38.08,25.56,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1902,34367,24117,902280,38.09,26.73,906625,37.91,26.6,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1903,33722,24882,902280,37.37,27.58,909897,37.06,27.35,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1904,36768,26156,902280,40.75,28.99,913182,40.26,28.64,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1905,30918,29876,902280,34.27,33.11,916478,33.74,32.6,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1906,27711,36040,902280,30.71,39.94,919786,30.13,39.18,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1907,30401,44909,902280,33.69,49.77,923106,32.93,48.65,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1908,25956,44117,902280,28.77,48.9,926438,28.02,47.62,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1909,31855,25397,902280,35.31,28.15,929782,34.26,27.32,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1910,36052,24879,902280,39.96,27.57,933138,38.64,26.66,printed count,,"Bengal District Gazetteer, B volume, 1901-02 to 1910-11"
+Birbhum,1911,34687,27499,935473,37.08,29.4,932398,37.2,29.49,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1912,32109,32288,935473,34.32,34.52,923232,34.78,34.97,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1913,33419,30819,935473,35.72,32.94,914156,36.56,33.71,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1914,32379,43702,935473,34.61,46.72,905170,35.77,48.28,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1915,22598,41649,935473,24.16,44.52,896272,25.21,46.47,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1916,31276,30703,935473,33.43,32.82,887461,35.24,34.6,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1917,35405,24568,935473,37.85,26.26,878738,40.29,27.96,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1918,32338,46418,935473,34.57,49.62,870099,37.17,53.35,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1919,22174,58252,935473,23.7,62.27,861546,25.74,67.61,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1920,25836,40876,935473,27.62,43.7,853077,30.29,47.92,printed count,,"Bengal District Gazetteer, B volume, 1911-12 to 1920-21"
+Birbhum,1924,31784,24241,847570,37.5,28.6,878234,36.19,27.6,printed rate x printed population,death rate: reading uncertain,Bengal Public Health Report
+Birbhum,1925,37039,21104,847570,43.7,24.9,887648,41.73,23.78,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1926,35427,24788,847570,41.8,29.25,897163,39.49,27.63,printed count,,Bengal Public Health Report
+Birbhum,1927,31036,24663,847570,36.62,29.1,906780,34.23,27.2,printed count,,Bengal Public Health Report
+Birbhum,1928,31784,25088,847570,37.5,29.6,916500,34.68,27.37,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1929,35259,21698,847570,41.6,25.6,926324,38.06,23.42,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1930,34920,24325,847570,41.2,28.7,936253,37.3,25.98,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1931,35723,27858,947554,37.7,29.4,950751,37.57,29.3,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1932,31459,27100,947554,33.2,28.6,960408,32.76,28.22,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1933,38186,29753,947554,40.3,31.4,970163,39.36,30.67,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1934,30701,31459,947554,32.4,33.2,980017,31.33,32.1,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1935,35533,24542,947554,37.5,25.9,989971,35.89,24.79,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1936,37523,23120,947554,39.6,24.4,1000026,37.52,23.12,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1937,35628,24731,947554,37.6,26.1,1010183,35.27,24.48,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1938,34112,28616,947554,36.0,30.2,1020444,33.43,28.04,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1939,30890,29185,947554,32.6,30.8,1030808,29.97,28.31,printed rate x printed population,,Bengal Public Health Report
+Birbhum,1940,34761,22246,947554,36.68,23.48,1041278,33.38,21.36,printed count,,Bengal Public Health Report
+Birbhum,1941,36014,23173,947554,38.01,24.46,1048317,34.35,22.1,printed count,,Bengal Public Health Report
+Birbhum,1942,37098,22840,1064725,34.84,21.45,1064725,34.84,21.45,printed count,,Bengal Public Health Report
+Birbhum,1943,33221,40489,1078642,30.8,37.54,1078642,30.8,37.54,printed count,,Bengal Public Health Report
+Birbhum,1945,24626,29947,1043933,23.59,28.69,1043933,23.59,28.69,printed count,,Bengal Public Health Report

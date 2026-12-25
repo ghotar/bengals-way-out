@@ -68,6 +68,18 @@ L('sladopt',{s:D.sladopt,y:[0,100],x:[1964,2010],fmt:F.pc,lab:false});
 L('slyield',{s:D.slyield,y:[0,5.5],fmt:F.m1,tf:F.n2});
 FIG.slvar={d:c=>rows(c,{x:[0,4],bar:true,fmt:F.m1,vf:F.n2,rows:[['New varieties',3.47],['Other rice',1.35]].map((r,i)=>({k:'WB',n:r[0],v:r[1],soft:!!i})),lw:110}),t:()=>[['Rice in West Bengal, 1973–74','Tonnes per hectare'],['New varieties',3.47],['Other rice',1.35]]};
 L('slrice',{s:D.slrice,y:[0,185],lab:false});
+L('bpdens',{s:D.bpdens,y:[0,250],x:[1870,1952],lab:false,bands:[[1918,1920,'1918 flu']]});L('bptown',{s:D.bptown,y:[0,90],lab:false,tf:F.n1});L('bpvital',{s:D.bpvital,y:[0,80],x:[1900,1946],h:320,labw:80,tf:F.n1,bands:[[1918,1920,'influenza'],[1942.5,1943.5,'famine']]});
+{const no=S=>S.filter(s=>s.k!=='JV'&&s.k!=='NE').map(s=>({...s,name:s.name==='Thailand'?'Thailand':s.name}));L('bppeople',{s:no(D.distdens),y:[0,1200],lab:false});L('bpincome',{s:no(D.rural),y:[1000,16000],log:1,fmt:F.usdk,tf:F.usd,lab:false});L('bpcrowd',{s:no(D.density),y:[100,3000],log:1,lab:false});L('bpbirths',{s:no(D.tfr),y:[0,7.5],lab:false,tf:F.n1})}
+FIG.bpground={d:c=>{const W=c.clientWidth,H=300,X=f=>f*W,b=H-46,s=el(c,'svg',{width:W,height:H,role:'img',tabindex:0,'aria-label':'Slice through Bengal from west to east: hard rock hills, old raised ground at Bolpur, young river plain, the raised Barind block at Nachole, young river plain'});
+ const m=(v,n)=>`color-mix(in srgb,var(--${v}) ${n}%,var(--bg))`,P=(a,f)=>el(s,'path',{d:'M'+a.map(q=>X(q[0]).toFixed(1)+' '+q[1]).join('L')+'Z',fill:f});
+ P([[0,b],[0,95],[.05,88],[.1,104],[.16,118],[.22,140],[.36,b-14],[.44,b]],m('mute',75));
+ P([[.13,118],[.2,124],[.3,132],[.35,140],[.38,166],[.5,b],[.44,b],[.36,b-14],[.22,142]],m('cWB',60));
+ P([[.38,166],[.62,166],[.64,b],[.5,b]],m('cBD',45));P([[.62,166],[.645,136],[.78,136],[.8,166],[.8,b],[.62,b]],m('cWB',60));P([[.8,166],[1,170],[1,b],[.8,b]],m('cBD',45));
+ el(s,'path',{d:`M${X(.485)} 166 q${X(.02)} 13 ${X(.04)} 0Z`,fill:css('link')});
+ const T=(x,y,t,a='middle',k='nt')=>el(s,'text',{x:X(x),y,class:k,'text-anchor':a},t),pin=(x,y,t)=>{el(s,'line',{x1:X(x),x2:X(x),y1:y,y2:y-34,class:'cur'});T(x,y-41,t,'middle','mp')};
+ pin(.3,132,'Bolpur');pin(.71,136,'Nachole');T(.505,156,'Ganges');T(0,74,'Hard rock','start');T(.0,H-22,'West','start');T(1,H-22,'East','end');
+ T(.56,b-22,W<520?'Young':'Young silt','middle','lb');T(.9,b-22,'Young silt','middle','lb');T(.71,b-22,'Old clay','middle','lb');T(.29,162,'Laterite','middle','lb')
+ },t:()=>[['From west to east','Ground'],['Edge of the Chota Nagpur plateau','Hard rock'],['Bolpur','Old deposits with iron-rich laterite, on a slope down to the plain'],['Ganges and its branches','Young silt'],['Nachole, on the Barind','Raised block of old clay'],['Central Bangladesh','Young silt']]};
 L('slolife',{s:D.slolife,y:[15,65],x:[1900,1960],tf:F.n1});L('sloschool',{s:D.sloschool,y:[0,4],x:[1870,1950],tf:F.n1});L('sloinc',{s:D.sloinc,y:[0,2300],x:[1870,1950],fmt:F.usdk,tf:F.usd});
 FIG.slocrop={d:c=>rows(c,{x:[0,.5],bar:true,fmt:F.m1,vf:F.n2,rows:D.slocrop.map(r=>({k:r[0],n:r[1],v:r[2]})),lw:110}),t:()=>[['Country, 1950','Hectares of cropland per person'],...D.slocrop.map(r=>[r[1],r[2]])]};
 L('sllife',{s:D.sllife,y:[40,80],tf:F.n1});L('slu5',{s:D.slu5,y:[0,250]});L('sllit',{s:D.sllit,y:[0,100],fmt:F.pc});

@@ -227,6 +227,13 @@ D['slcum']=[z for z in D['cum'] if z[0]=='WB']+[['SL',round(cum['LKA'][-1][1]/lp
 D['slsolw']=two_('solarw',[(y,1e9*v/lp[min(y,2023)]) for y,v in sg['LKA'] if y>=2005]);D['slsols']=two_('solarshare',[a for a in ow('share-electricity-solar')['LKA'] if a[0]>=2005],2)
 D['slforest']=[z for z in D['forest'] if z['k']=='WB']+[sl(wl('AG.LND.FRST.ZS'))]
 vd=ow('electoral-democracy-index','electdem_vdem__estimate_best');D['slvote']=[S(k,[a for a in vd[i] if a[0]>=1947],'line',2,n) for k,i,n in(('WB','IND','India'),('SL','LKA','Sri Lanka'))]
+# the From Bolpur tab
+_b=list(csv.DictReader(open('data/bolpur-local.csv')))
+D['bpdens']=[S('WB',[(int(r['year']),round(float(r['value'])/2.589988)) for r in _b if 'square mile' in r['measure']],'linepts',0,'Bolpur area')]
+D['bptown']=[S('WB',[(int(r['year']),float(r['value'])/1000) for r in _b if r['measure']=='people'],'linepts',1,'Bolpur town')]
+_v=[r for r in csv.DictReader(open('data/birbhum-births-deaths-1901-1945.csv'))]
+D['bpvital']=[S(k,[(int(r['year']),float(r[c])) for r in _v],'linepts',1,n) for k,c,n in(('NE','birth_rate','Births'),('WB','death_rate','Deaths'))]
+print('years, and years with more deaths than births:',len(_v),[r['year'] for r in _v if float(r['deaths'])>float(r['births'])])
 # why Sri Lanka was ahead in 1950: long series from Our World in Data
 def old(f,a,b,step=1,nd=1,skip=()):
     R=[r for r in csv.reader(open(f))][1:];o=[]
