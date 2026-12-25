@@ -1,0 +1,312 @@
+NAME
+     causal – estimate what causes what, and choose what to do about it
+
+SYNOPSIS
+     causal study
+
+DESCRIPTION
+     causal is the main program of the causal analysis and action toolkit,
+     written in Rattle.  It reads a study, which is a small text file,
+     runs the one task that the file names, and prints a report.
+
+     It takes no options.  Everything is set in the study file, so the
+     file is also a record of what was done.  It does not use the
+     internet.
+
+     Most of the methods come from Causal Inference: What If by Miguel A.
+     Hernán and James M. Robins.
+
+STUDY FILES
+     A study file has one setting per line:
+
+           # Do heart transplants save lives?
+           title = What If, chapter 2
+           task = strata
+           data = examples/data/heart-transplant.csv
+           treatment = transplant
+           outcome = died
+           confounders = severe
+
+     Blank lines and lines starting with # are skipped.  A list is
+     separated by commas.  A misspelled setting is refused, and so is one
+     that is given twice.  File names are relative to the folder you run
+     causal from, not to the study file.
+
+     These settings are shared:
+
+     task    What to do.  Always needed.  See TASKS.
+
+     title   A line to print above the report.  Figures need it.
+
+     data    The data file, for tasks that read one.
+
+     where   Keep only some rows, such as where = sex 1.  It works with
+             every task that reads data, except synthetic.
+
+DATA FILES
+     A data file is separated by commas or tabs and starts with a line of
+     column names.  An empty cell, NA, NaN or a single dot is a missing
+     value.  Rows that lack a needed value are left out, and the report
+     says how many.  Only effect keeps people whose outcome is missing,
+     and allows for them with weights.
+
+     A treatment is 0 or 1.  Things to adjust for can be written in four
+     ways:
+
+           age        The column as it is.
+
+           age^2      Its square.
+
+           C(region)  A category, with one term for each value but the
+                      first.
+
+           age*sex    A product of two.
+
+TASKS
+     Settings in brackets can be left out.  Every task also takes title.
+     A normal order is trial, diagram, one analysis, actions, pilot and
+     review.
+
+   Before the analysis
+     trial   Is the question precise enough to answer?  Lists the parts of
+             the trial you would run if you could, and marks the ones
+             still open.
+             [who] [strategies] [assignment] [start] [end] [outcome]
+             [contrast] [analysis]
+
+     diagram
+             What should I adjust for, and what should I leave alone?
+             Write the arrows as diagram = Kinship -> Income, Kinship ->
+             Marriage age.
+             diagram treatment outcome [hidden] [instruments]
+
+     gather  Join several files into one row per place.  See JOINING
+             FILES.
+             base key output [keep] [column NAME] [new NAME]
+
+     scatter
+             Draw two variables, and name some of the places.
+             data x y names x_axis y_axis figure title [mark] [where]
+
+   Effect of one treatment, when you know what to adjust for
+     strata  Compare people within groups, with no model.  whom is all,
+             treated or untreated.
+             data treatment outcome [confounders] [count] [whom] [where]
+
+     effect  Estimate the effect in four ways, and report overlap, balance
+             and how strong a hidden cause would have to be.  bootstrap is
+             the number of resamples for the ranges, and none are drawn
+             unless you set it.  trim = 0.1 keeps only people with a 10%
+             to 90% chance of treatment.  lowest and highest are the
+             limits of the outcome, given together.  by repeats the
+             estimate within each group of a column.
+             data treatment outcome [confounders] [modifiers] [by]
+             [bootstrap] [seed] [trim] [lowest highest] [diagram] [hidden]
+             [where]
+
+     adjustments
+             Show how much the answer depends on what you adjust for.
+             Give 1 to 8 lines such as group money = income, trade.
+             data outcome variable group NAME [always] [latitude longitude
+             reach_km] [output] [figure axis] [where]
+
+     strategies
+             Effect of acting several times, or only when needed.
+             Separate strategies with semicolons, as in 0,0; 1,1;
+             0,state>=1.  Give one state for each treatment.
+             data treatments states outcome strategies [count] [where]
+
+     survival
+             Effect on the time to death or another event.  periods is at
+             least 4.
+             data treatment last_period died periods [confounders] [where]
+
+   When some causes are hidden
+     instrument
+             Use an outside nudge that changes the treatment and nothing
+             else.
+             data treatment outcome instrument [controls] [where]
+
+     changes
+             Before and after, against places that never changed.
+             bootstrap is 500 unless you set it.
+             data unit time outcome treated [bootstrap] [seed] [where]
+
+     border  The jump at a border.  distance is a column that is negative
+             on one side.
+             data outcome distance width [border] [controls] [balance]
+             [where]
+
+     synthetic
+             One place against a mix of others.  It needs at least 2
+             donors, 3 times before the change and 1 after it.
+             data time target donors change
+
+     regression
+             An ordinary regression, with errors that allow for clusters
+             or for neighbours.
+             data outcome terms [same_place] [cluster] [latitude longitude
+             reach_km] [standardize] [where]
+
+   Norms and know-how
+     norm    Will a new norm spread, and how long must support last?
+             start gain conformity [drift] [push] [push_steps] [steps]
+             [longest]
+
+     silence
+             Do people misjudge what others think?
+             support acting_now threshold_middle threshold_width
+             [informed]
+
+     learning
+             Copy or experiment, and how many people must be connected?
+             Give the first three settings, the last four, or all.
+             [change benefit cost] [people connected loss skill_spread]
+
+     distance
+             How much does a trait differ between groups?
+             data group traits [size] [where]
+
+   Deciding what to do
+     actions
+             Which options to fund, pilot or drop within a budget?  See
+             OPTIONS FILE.
+             options value unit budget [discount] [chance_needed] [draws]
+             [seed]
+
+     pilot   How large must a pilot be?  alike is how similar people in
+             one cluster are, from 0 to 1.
+             effect deviation people_per_cluster alike [power]
+
+     review  Scale up, go on or stop?
+             before_low before_high estimate error needed [go] [stop]
+
+OPTIONS FILE
+     The actions task reads a file with one line per option and these
+     columns: option, cost_low, cost_high, reach, effect_low, effect_high,
+     fit_low, fit_high, lag_years, evidence and source.  Each low and high
+     pair should hold the truth 9 times in 10.
+
+     fit is the share of the measured effect to expect in the new place.
+     evidence is causal, association or assumed.  A source is needed
+     unless the evidence is assumed.
+
+     An option is funded only if its evidence is marked causal and its
+     chance of paying off reaches chance_needed, which is 0.8 unless you
+     set it.  The discount is 0.03 a year unless you set it.
+
+JOINING FILES
+     In the gather task, base has one row per place, and key is the column
+     that names the place, in text and not numbers.  Each new column is
+     one line:
+
+           column births70 = births.csv | Code | Fertility rate | Year 1970
+           new fall = births70 - births90
+           new growth = growth income90 income19 29
+
+     A column line gives the file, its key, the column to take and, if
+     needed, a filter.  A new line computes from columns already there,
+     with a - b, a + b, a * b, a / b, a >= b, log a or growth a b years.
+
+FILES
+     causal writes a file only for the settings output and figure, and
+     says so.  It replaces a file of the same name without asking.
+
+     A figure must end in .svg.  A second version for narrow screens is
+     written beside it, ending in -narrow.svg.
+
+     The toolkit's folder also holds:
+
+     examples/
+             Study files to copy and change.
+
+     build.sh
+             Builds causal, bin/selftest and bin/calibrate, and runs the
+             checks.
+
+     bin/selftest
+             84 checks against known answers.
+
+     bin/calibrate [studies]
+             Makes up studies with a known answer, and counts how often
+             each method is right.  It makes 1000 per method unless you
+             give a number, and never fewer than 100.  Slow methods get
+             fewer.
+
+     prove.sh
+             Proves the two spending rules.
+
+     prove-refusals.sh
+             Breaks those rules on purpose, and checks that the prover
+             refuses.
+
+EXIT STATUS
+     0       The report was printed.  This says nothing about whether the
+             answer is right.
+
+     1       The study was refused or could not be run.  The reason is
+             printed to standard error, after any lines already printed.
+
+     bin/selftest and bin/calibrate also exit with 1 if a check fails.
+
+EXAMPLES
+     Run these from the toolkit's folder.
+
+     Build it and run the checks:
+
+           ./build.sh
+
+     Run a study from the book:
+
+           bin/causal examples/heart-transplant.study
+
+     Choose among five made-up options:
+
+           bin/causal examples/made-up-choice.study
+
+     Keep the report in a file:
+
+           bin/causal examples/pilot-size.study > pilot-size.txt
+
+DIAGNOSTICS
+     error: usage: causal STUDY
+             No study file was given.
+
+     error: this task has no setting `...`. It knows: ...
+             A setting is misspelled or belongs to another task.  The
+             allowed names follow.
+
+     error: the study file needs a line `... = ..`
+             A needed setting is missing.
+
+     WARNING: ...
+             The report was printed, but one of its numbers may mislead.
+
+CAVEATS
+     No method here can detect a cause that you left out.  The effect task
+     only says how strong it would have to be.
+
+     Two rules are proved for every input: spending never passes the
+     budget, and nothing is approved without evidence marked causal and a
+     high enough chance of paying off.  The proof cannot tell whether the
+     label “causal” is honest.  The statistics are tested, not proved.
+
+     Some ranges are slightly too narrow.  Do not rely on regression with
+     only about 10 clusters.  The numbers in the examples for norm,
+     silence and learning are placeholders.
+
+     Building needs an Apple Silicon Mac with rattle-mac.
+
+SEE ALSO
+     README.md, PROOFS.md and CREDITS.md in the toolkit's folder
+
+
+     Miguel A. Hernán and James M. Robins, Causal Inference: What If,
+     Chapman & Hall/CRC, https://miguelhernan.org/whatifbook, 2020.
+
+AUTHORS
+     Written by Claude, directed by Taranga.  The authors of the book have
+     not reviewed or endorsed the program.
+
+     The code is public under the MIT license:
+     https://github.com/ghotar/causal-action-toolkit

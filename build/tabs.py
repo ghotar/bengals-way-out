@@ -177,6 +177,8 @@ T('How it is put together',['Part','What it holds','Proved?'],[
 ['<code>app/</code>','The command line tool. One function for each <code>task</code>','No, tested'],
 ['<code>tests/</code>','84 checks against known answers, and simulated studies','Not applicable'],
 ]),
+P('The program has a manual page. It lists all 21 tasks and their settings, the file formats, and what an error means. We checked its list of settings against the program itself.'),
+'<details class="man"><summary>Read the manual page</summary>'+code('@CAUSALMAN@')+'</details>',
 P('To add a method, write it in <code>analysis/src/</code>, add a task function in <code>app/src/main.rs</code>, and add a check in <code>tests/src/main.rs</code> with an answer you know from elsewhere. The program refuses a setting it does not know, so list the allowed names first.')),
 H('c-proof','What is proved',
 P('A test tries some inputs. A proof covers every input that the contract allows. Here is one rule, with its promises:'),
@@ -348,12 +350,12 @@ def build():
     assert set(ow)==set(OWN),set(ow)^set(OWN)
     files=[('build/world.py','Runs the 105-country regression'),('build/data.py','Reads <code>raw/</code> and <code>data/</code>, and writes every chart’s numbers'),('build/marriage.py','Tests the marriage and growth hypothesis'),('build/growth.py','The Marriage and growth tab, drawn by <code>growth.js</code>'),('build/epw.py','Counts words in the weekly’s titles'),('build/bolpur.py','The From Bolpur tab'),('build/weekly.py','The Weekly tab, drawn by <code>weekly.js</code>'),('build/biomass.py','Estimates the weight of people, livestock and wild mammals'),('build/page.py','All text of the story, the layout and the final file'),('build/lanka.py','The Sri Lanka tab: its text and the order of its charts'),('build/tabs.py','The Methods, Code guide and References tabs'),('build/lib.js','Drawing: axes, lines, bars, tooltips and tables'),('build/figs.js','One short entry for each chart'),('build/check.js','Looks for overlaps, gaps and bad numbers'),('build/shot.js','Runs the checks in Chrome and takes screenshots')]
     F=T('What each file does',['File','Job'],[[f'<code>{a}</code>',b] for a,b in files])
-    c=CODE.replace(T('What each file does',['File','Job'],'@FILES@'),F).replace('@JSTORMAN@',E(open('build/jstor-man.txt').read().rstrip())).replace('@STUDY@',E(open('studies/synthetic-main.study').read().replace('../../bengal/','../').strip()))
+    c=CODE.replace(T('What each file does',['File','Job'],'@FILES@'),F).replace('@CAUSALMAN@',E(open('build/causal-man.txt').read().rstrip())).replace('@JSTORMAN@',E(open('build/jstor-man.txt').read().rstrip())).replace('@STUDY@',E(open('studies/synthetic-main.study').read().replace('../../bengal/','../').strip()))
     r=REFS.replace('@WB@',''.join(f'<li>{A("https://data.worldbank.org/indicator/"+k,k)} {WBN[k]}</li>' for k in wb)).replace('@OW@',''.join(f'<li>{A("https://ourworldindata.org/grapher/"+k,OWN[k])}</li>' for k in ow))
     assert '@' not in re.sub(r'<[^>]+>','',r) and '@FILES@' not in c; return METHODS,c,r
 CSS='''
 .head{padding-top:36px}.eq{margin:18px 0 22px;max-width:46em;border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);padding:12px 0}.eq p{margin:0}.eq p:first-child{font-size:19px;line-height:1.5;overflow-wrap:anywhere}.eq .note{margin-top:6px}
-pre{margin:14px 0 22px;padding:14px 16px;background:var(--panel);border:1px solid var(--grid);overflow-x:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-width:100%}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}pre code{font-size:1em;overflow-wrap:normal}
+.man{margin:0 0 22px}.man summary{font-size:16px}pre{margin:14px 0 22px;padding:14px 16px;background:var(--panel);border:1px solid var(--grid);overflow-x:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-width:100%}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}pre code{font-size:1em;overflow-wrap:normal}
 .refs{margin:20px 0 0;padding-left:28px;max-width:50em}.refs li{margin:0 0 16px;overflow-wrap:anywhere}.use{display:block;color:var(--soft);font-size:15px}.codes{padding-left:20px;columns:22em;column-gap:40px;font-size:15px;max-width:60em}.codes li{margin:0 0 7px;break-inside:avoid;overflow-wrap:anywhere}
 .tw+.prose,pre+.prose{margin-top:24px}.prose+h3.sub{margin-top:36px}.tabs{overflow-x:auto}.tabs button{white-space:nowrap}
 '''
