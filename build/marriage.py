@@ -86,6 +86,7 @@ def run(k,*a):
 run('births per 1,000 before 1950, same quarter century',OLD,'births',['marriage_age'],[cen])
 run('deaths per 1,000 before 1950',OLD,'deaths',['marriage_age'],[cen])
 run('natural growth per 1,000 before 1950',OLD,'ni',['marriage_age'],[cen])
+run('births before 1950, same quarter century and same world region',OLD,'births',['marriage_age'],[lambda r:(r['region'],cen(r))])
 for g in('Asia','North America','Europe'): run('births before 1950, leaving out '+g,[r for r in OLD if r['region']!=g],'births',['marriage_age'],[cen])
 run('births before 1950, within country',OLD,'births',['marriage_age'],[co])
 run('children per woman since 1950, same decade',NEW,'children_per_woman',['marriage_age'],[dec])
