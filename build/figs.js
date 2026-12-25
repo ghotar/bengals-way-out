@@ -68,6 +68,8 @@ L('sladopt',{s:D.sladopt,y:[0,100],x:[1964,2010],fmt:F.pc,lab:false});
 L('slyield',{s:D.slyield,y:[0,5.5],fmt:F.m1,tf:F.n2});
 FIG.slvar={d:c=>rows(c,{x:[0,4],bar:true,fmt:F.m1,vf:F.n2,rows:[['New varieties',3.47],['Other rice',1.35]].map((r,i)=>({k:'WB',n:r[0],v:r[1],soft:!!i})),lw:110}),t:()=>[['Rice in West Bengal, 1973–74','Tonnes per hectare'],['New varieties',3.47],['Other rice',1.35]]};
 L('slrice',{s:D.slrice,y:[0,185],lab:false});
+L('slolife',{s:D.slolife,y:[15,65],x:[1900,1960],tf:F.n1});L('sloschool',{s:D.sloschool,y:[0,4],x:[1870,1950],tf:F.n1});L('sloinc',{s:D.sloinc,y:[0,2300],x:[1870,1950],fmt:F.usdk,tf:F.usd});
+FIG.slocrop={d:c=>rows(c,{x:[0,.5],bar:true,fmt:F.m1,vf:F.n2,rows:D.slocrop.map(r=>({k:r[0],n:r[1],v:r[2]})),lw:110}),t:()=>[['Country, 1950','Hectares of cropland per person'],...D.slocrop.map(r=>[r[1],r[2]])]};
 L('sllife',{s:D.sllife,y:[40,80],tf:F.n1});L('slu5',{s:D.slu5,y:[0,250]});L('sllit',{s:D.sllit,y:[0,100],fmt:F.pc});
 FIG.sltfr={d:c=>path(c,{paths:D.sltfr,x:[1200,18000],logx:1,y:[1,7.2],xfmt:F.usdk,fmt:F.m1,tf:F.n2,xl:'Income per person, 2021 dollars ',xn:'Income',yn:'Children per woman',h:320,l:30,dy:{WB:20},dy0:{WB:26,SL:-10}}),t:()=>[['Year',...D.sltfr.flatMap(p=>[NAME[p.k]+' income',NAME[p.k]+' children'])],...[1950,1960,1970,1980,1990,2000,2010,2020].map(y=>[y,...D.sltfr.flatMap(p=>{const a=p.t.find(z=>z[0]===y);return a?[F.n0(a[1]),a[2]]:['','']})])]};
 FIG.slvital={d:c=>multi(c,LK.map(k=>q=>line(q,{title:LN[k],s:D.slvital[k].map((s,i)=>({...s,k:i?'NE':k,name:i?'Deaths':'Births'})),y:[0,46],h:210,lab:false,tf:F.n1})),300),t:()=>tLine(LK.flatMap(k=>D.slvital[k].map((s,i)=>({...s,name:(k==='SL'?'Sri Lanka':'India')+(i?', deaths':', births')}))))};

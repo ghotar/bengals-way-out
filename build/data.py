@@ -227,6 +227,17 @@ D['slcum']=[z for z in D['cum'] if z[0]=='WB']+[['SL',round(cum['LKA'][-1][1]/lp
 D['slsolw']=two_('solarw',[(y,1e9*v/lp[min(y,2023)]) for y,v in sg['LKA'] if y>=2005]);D['slsols']=two_('solarshare',[a for a in ow('share-electricity-solar')['LKA'] if a[0]>=2005],2)
 D['slforest']=[z for z in D['forest'] if z['k']=='WB']+[sl(wl('AG.LND.FRST.ZS'))]
 vd=ow('electoral-democracy-index','electdem_vdem__estimate_best');D['slvote']=[S(k,[a for a in vd[i] if a[0]>=1947],'line',2,n) for k,i,n in(('WB','IND','India'),('SL','LKA','Sri Lanka'))]
+# why Sri Lanka was ahead in 1950: long series from Our World in Data
+def old(f,a,b,step=1,nd=1,skip=()):
+    R=[r for r in csv.reader(open(f))][1:];o=[]
+    for k,c in(('WB','India'),('BD','Bangladesh'),('SL','Sri Lanka')):
+        p=[(int(r[2]),float(r[3])) for r in R if r[0]==c and r[3] and a<=int(r[2])<=b and int(r[2])%step==0]
+        if k not in skip and p: o.append(S(k,p,'line' if step==1 and nd==0 else 'linepts',nd,c))
+    return o
+D['slolife']=old(R+'owid/life-expectancy.csv',1900,1960);D['sloschool']=old('raw/marriage/schooling.csv',1870,1950,5,2);D['sloinc']=old('raw/marriage/income.csv',1870,1950,5,0,('BD',))
+import glob as _g
+crop=[r for r in csv.reader(open(_g.glob(R+'owid/cropland-per-person*.csv')[0]))][1:];D['slocrop']=[[k,c,round(float(r[3]),2)] for k,c in(('WB','India'),('BD','Bangladesh'),('SL','Sri Lanka')) for r in crop if r[0]==c and r[2]=='1950']
+print({n:[(z['name'],(z.get('p') or [[z.get('y0'),z.get('v')]])[-1]) for z in D[n]] for n in('slolife','sloschool','sloinc')},D['slocrop'])
 # rice
 se=rd('sri-lanka-paddy-seasons');D['slseason']=[S('SL',[(x['harvest_year'],float(x['yield_kg_per_net_ha'])/1000) for x in se if x['season']==s],k,2,n) for s,k,n in(('Maha','linepts','Maha, main season'),('Yala','linepts2','Yala, second season'))]
 im={int(x['year']):float(x['import_t']) for x in rd('sri-lanka-rice-imports')};D['slimp']=[sl([(y,v/1000) for y,v in im.items()],0,name='Rice imports')]

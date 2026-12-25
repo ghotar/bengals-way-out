@@ -15,7 +15,7 @@ for i in 'NY.GDP.PCAP.PP.KD SP.POP.TOTL SP.POP.0014.TO.ZS SP.DYN.CDRT.IN SP.DYN.
     J.append((f'{WB}/LKA/indicator/{i}?format=json&per_page=2000', f'raw/lka/wb-{i}.json'))
 J.append((WB + '?format=json&per_page=400', 'raw/wb-country.json'))
 OW = 'https://ourworldindata.org/grapher/{}.csv?csvType=full&useColumnShortNames=true'
-for s in 'children-per-woman-un cumulative-co-emissions electoral-democracy-index fossil-fuels-per-capita gdp-per-capita-maddison-project-database installed-solar-pv-capacity land-area-km land-use-over-the-long-term nitrogen-fertilizer-application-per-hectare-of-cropland per-capita-energy-stacked phosphate-application-per-hectare-of-cropland population potash-fertilizer-application-per-hectare-of-cropland rice-production rice-yields share-electricity-solar'.split():
+for s in 'life-expectancy children-per-woman-un cumulative-co-emissions electoral-democracy-index fossil-fuels-per-capita gdp-per-capita-maddison-project-database installed-solar-pv-capacity land-area-km land-use-over-the-long-term nitrogen-fertilizer-application-per-hectare-of-cropland per-capita-energy-stacked phosphate-application-per-hectare-of-cropland population potash-fertilizer-application-per-hectare-of-cropland rice-production rice-yields share-electricity-solar'.split():
     J.append((OW.format(s), f'raw/owid/{s}.csv'))
 J += [(OW.format('mean-body-mass-index-bmi-in-adult-males'), 'raw/obesity.csv'), (OW.format('mean-body-mass-index-bmi-in-adult-women'), 'raw/bmif.csv')]
 for n in (1, 2): J.append((f'https://zenodo.org/api/records/18429133/files/tabulated_adm{n}_gdp_perCapita.csv/content', f'raw/tabulated_adm{n}_gdp_perCapita.csv'))
