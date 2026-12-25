@@ -1,0 +1,66 @@
+.Dd December 25, 2026
+.Dt JSTOR-TITLES 1
+.Os
+.Sh NAME
+.Nm jstor-titles
+.Nd pick titles out of JSTOR's metadata file
+.Sh SYNOPSIS
+.Nm
+.Ar file
+.Ar folder
+.Sh DESCRIPTION
+.Nm
+reads JSTOR's metadata
+.Ar file ,
+one JSON record per line, zipped with gzip or plain.
+It writes four files into
+.Ar folder ,
+which is created if needed.
+.Pp
+It picks every item in the
+.Em Economic and Political Weekly
+or
+.Em The Economic Weekly .
+From all other sources it picks items whose title names one of our places and one of our subjects, or one of our ideas, such as Malthus.
+.Pp
+It reads titles and other catalog details, never articles.
+It does not use the internet.
+There are no options.
+.Sh FILES
+Files with these names in
+.Ar folder
+are replaced without asking.
+.Bl -tag -width Ds
+.It Pa jstor-epw-all.csv
+Every item from the two weeklies.
+.It Pa jstor-epw-ids.txt
+IDs of those on our questions.
+.It Pa jstor-other-journals.csv
+Items from other sources on our questions.
+.It Pa jstor-other-ids.txt
+IDs of those items.
+.El
+.Sh EXIT STATUS
+.Bl -tag -width Ds
+.It 0
+All four files were written.
+.It 1
+The input could not be read, or was cut off, or the results could not be written.
+.It 2
+The wrong number of arguments was given.
+.El
+.Sh EXAMPLES
+.Dl jstor-titles jstor_metadata_2026-12-24.jsonl.gz results
+.Sh CAVEATS
+It matches words in titles, almost all in English.
+Some picks are off the subject, and articles with vague titles are missed.
+.Pp
+The metadata file and the results fall under JSTOR's terms.
+Keep them private.
+.Sh SEE ALSO
+.Xr gzip 1
+.Pp
+.Pa README.md ,
+beside the source code, has the word lists, the tests and the limits.
+.Sh AUTHORS
+Written by Claude, directed by Taranga.

@@ -196,7 +196,7 @@ P('This small Rust program helped us find papers. JSTOR offers a file that lists
 T('Checked on the file of 24 December 2026',['Check','Result'],[('Records read','12,728,403, none unreadable'),('Items from the two weeklies','69,409, from 1966 to 2018'),('Items from other sources','9,227'),('Separate check in Python','the same 69,409 items, titles and dates'),('Built-in tests','6 of 6 passed'),('Repeat run','identical files')]),
 P('It has a manual page:'),
 code('@JSTORMAN@'),
-P('It matches words in titles, so it finds papers to read. It does not say what they show. No number on this page comes from it. JSTOR’s file and the lists made from it are private and are not shared here. The program’s own code is not in the public repository yet.')),
+P('It matches words in titles, so it finds papers to read. It does not say what they show. No number on this page comes from it. JSTOR’s file and the lists made from it are private and are not shared here. '+A('https://github.com/ghotar/bengals-way-out/tree/main/tools/jstor-titles','The program’s own code is public')+'.')),
 H('c-own','Credits and license',
 P('Written by Claude, directed by Taranga. The code is public under the MIT license: '+A('https://github.com/ghotar/bengals-way-out','data and page code')+' and '+A('https://github.com/ghotar/causal-action-toolkit','Rattle toolkit')+'. Every Rattle file opens with a credit to Miguel Hernán and James Robins and says what it takes from their book. They have not reviewed or endorsed the code.'))])
 
