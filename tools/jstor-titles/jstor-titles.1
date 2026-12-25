@@ -6,6 +6,8 @@
 .Nd pick titles out of JSTOR's metadata file
 .Sh SYNOPSIS
 .Nm
+.Op Fl k Ar keyword
+.Op Fl f Ar keywordfile
 .Ar file
 .Ar folder
 .Sh DESCRIPTION
@@ -13,7 +15,7 @@
 reads JSTOR's metadata
 .Ar file ,
 one JSON record per line, zipped with gzip or plain.
-It writes four files into
+It writes its results into
 .Ar folder ,
 which is created if needed.
 .Pp
@@ -25,7 +27,38 @@ From all other sources it picks items whose title names one of our places and on
 .Pp
 It reads titles and other catalog details, never articles.
 It does not use the internet.
-There are no options.
+.Pp
+With
+.Fl k
+or
+.Fl f
+it uses your keywords in place of the built-in lists, and searches every source.
+A title is kept if any keyword matches.
+.Pp
+The options are:
+.Bl -tag -width Ds
+.It Fl k , -keyword Ar keyword
+Look for this keyword.
+May be repeated.
+.It Fl f , -keyword-file Ar file
+Read keywords from a file, one per line.
+Blank lines and lines starting with # are skipped.
+May be repeated.
+.It Fl h , -help
+Print a short help text.
+.El
+.Sh KEYWORDS
+A keyword matches whole words, in upper or lower case.
+.Bl -tag -width Ds
+.It Li birth rate
+That exact phrase.
+.It Li famin*
+Any word that starts this way, such as famine.
+.It Li malaria + bengal
+Both parts, in any order.
+.El
+.Pp
+Quote a keyword that has a space or a star.
 .Sh FILES
 Files with these names in
 .Ar folder
@@ -39,18 +72,22 @@ IDs of those on our questions.
 Items from other sources on our questions.
 .It Pa jstor-other-ids.txt
 IDs of those items.
+.It Pa keyword-matches.csv , keyword-ids.txt
+The results when you give keywords. The four files above are then left alone.
 .El
 .Sh EXIT STATUS
 .Bl -tag -width Ds
 .It 0
-All four files were written.
+The results were written.
 .It 1
 The input could not be read, or was cut off, or the results could not be written.
 .It 2
-The wrong number of arguments was given.
+The arguments or a keyword could not be used.
 .El
 .Sh EXAMPLES
-.Dl jstor-titles jstor_metadata_2026-12-24.jsonl.gz results
+.Dl jstor-titles metadata.jsonl.gz results
+.Dl jstor-titles -k Bolpur -k \(dqmalaria + bengal\(dq metadata.jsonl.gz results
+.Dl jstor-titles -f words.txt metadata.jsonl.gz results
 .Sh CAVEATS
 It matches words in titles, almost all in English.
 Some picks are off the subject, and articles with vague titles are missed.

@@ -1,7 +1,8 @@
 //! Reads JSTOR's metadata file (JSON lines, gzipped or plain) and picks out
 //!   1. every item in the Economic and Political Weekly or The Economic Weekly
 //!   2. items from any other source whose title bears on our questions
-//! Usage: jstor-titles <file.jsonl.gz> <output folder>
+//! or, with -k or -f, the items whose titles contain your own keywords instead.
+//! Usage: jstor-titles [-k KEYWORD]... [-f KEYWORD_FILE]... <file.jsonl.gz> <output folder>
 //! One thread unzips; the others parse. The file is never held in memory whole.
 use flate2::read::MultiGzDecoder;
 use regex::Regex;
@@ -59,6 +60,51 @@ fn tags(rs: &[Rule], title: &str) -> Vec<&'static str> {
     }).map(|r| r.tag).collect()
 }
 
+/// A keyword of the user's: plain text, any case, whole words. `famin*` allows any ending,
+/// and `bengal + malaria` needs both parts, in any order.
+struct Keyword { name: String, parts: Vec<Regex> }
+impl Keyword {
+    fn new(s: &str) -> Result<Self, String> {
+        let name = s.split_whitespace().collect::<Vec<_>>().join(" ");
+        let mut parts = Vec::new();
+        for p in name.split(" + ") {
+            let (word, open) = match p.trim().strip_suffix('*') { Some(w) => (w, true), None => (p.trim(), false) };
+            if !word.chars().any(char::is_alphanumeric) { return Err(format!("not a usable keyword: \"{s}\"")) }
+            let edge = |c: Option<char>| if c.is_some_and(|c| c.is_alphanumeric() || c == '_') { r"\b" } else { "" };
+            let end = if open { "" } else { edge(word.chars().last()) };
+            parts.push(Regex::new(&format!("(?i){}{}{end}", edge(word.chars().next()), regex::escape(word))).map_err(|e| e.to_string())?);
+        }
+        Ok(Keyword { name, parts })
+    }
+    fn hits(&self, title: &str) -> bool { self.parts.iter().all(|p| p.is_match(title)) }
+}
+/// One keyword per line. Blank lines and lines starting with # are skipped.
+fn keyword_lines(text: &str) -> Vec<String> {
+    text.trim_start_matches('\u{feff}').lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')).map(String::from).collect()
+}
+
+const USAGE: &str = "usage: jstor-titles [-k KEYWORD]... [-f KEYWORD_FILE]... <file.jsonl.gz> <output folder>";
+#[derive(Debug, Default, PartialEq)]
+struct Args { words: Vec<String>, files: Vec<String>, paths: Vec<String>, help: bool }
+fn read_args(a: impl IntoIterator<Item = String>) -> Result<Args, String> {
+    let (mut out, mut it, mut plain) = (Args::default(), a.into_iter(), false);
+    while let Some(x) = it.next() {
+        if plain || !x.starts_with('-') || x == "-" { out.paths.push(x); continue }
+        let (flag, joined) = match x.split_once('=') { Some((f, v)) if f.starts_with("--") => (f.to_string(), Some(v.to_string())), _ => (x.clone(), None) };
+        match flag.as_str() {
+            "--" => plain = true,
+            "-h" | "--help" => out.help = true,
+            "-k" | "--keyword" | "-f" | "--keyword-file" => {
+                let v = joined.or_else(|| it.next()).ok_or(format!("{flag} needs a value"))?;
+                if flag == "-k" || flag == "--keyword" { out.words.push(v) } else { out.files.push(v) }
+            }
+            _ => return Err(format!("unknown option {x}")),
+        }
+    }
+    if !out.help && out.paths.len() != 2 { return Err("give the metadata file and the output folder".into()) }
+    Ok(out)
+}
+
 /// Only what is needed to decide. Everything else in the line is skipped.
 #[derive(Deserialize)]
 struct Light { #[serde(default)] title: Option<String>, #[serde(default)] is_part_of: Option<String> }
@@ -67,10 +113,10 @@ struct Row { epw: bool, ours: bool, cells: Vec<String> }
 #[derive(Default)]
 struct Out { lines: u64, bad: u64, rows: Vec<Row> }
 
-struct Finder { topics: Vec<Rule>, places: Vec<Rule>, ideas: Vec<Rule>, markup: Regex, space: Regex }
+struct Finder { topics: Vec<Rule>, places: Vec<Rule>, ideas: Vec<Rule>, markup: Regex, space: Regex, own: Arc<Vec<Keyword>> }
 impl Finder {
-    fn new() -> Self {
-        Finder { topics: rules(TOPICS), places: rules(PLACES), ideas: rules(IDEAS),
+    fn new(own: Arc<Vec<Keyword>>) -> Self {
+        Finder { own, topics: rules(TOPICS), places: rules(PLACES), ideas: rules(IDEAS),
             markup: Regex::new(r"</?[A-Za-z][^>]*>").unwrap(), space: Regex::new(r"\s+").unwrap() }
     }
     fn line(&self, raw: &[u8], out: &mut Out) {
@@ -87,20 +133,33 @@ impl Finder {
         let epw = matches!(part.trim(), "Economic and Political Weekly" | "The Economic Weekly");
         let title = self.markup.replace_all(&title, "");
         let title = self.space.replace_all(title.trim(), " ");
+        if !self.own.is_empty() {
+            let hits: Vec<&str> = self.own.iter().filter(|k| k.hits(&title)).map(|k| k.name.as_str()).collect();
+            if hits.is_empty() { return }
+            let Ok(v) = serde_json::from_slice::<Value>(raw) else { out.bad += 1; return };
+            let mut cells = basics(&v, title.into_owned());
+            cells.push(hits.join("; "));
+            out.rows.push(Row { epw, ours: true, cells });
+            return
+        }
         let (p, i) = (tags(&self.places, &title), tags(&self.ideas, &title));
         if !epw && p.is_empty() && i.is_empty() { return }
         let t = tags(&self.topics, &title);
         let ours = !i.is_empty() || (!p.is_empty() && !t.is_empty());
         if !epw && !ours { return }
         let Ok(v) = serde_json::from_slice::<Value>(raw) else { out.bad += 1; return };
-        let mut cells: Vec<String> = ["item_id", "ithaka_doi", "published_date", "is_part_of", "issue_volume", "issue_number", "content_type", "content_subtype"]
-            .iter().map(|k| text(&v[*k])).collect();
-        cells.push(title.into_owned());
-        cells.push(text(&v["creators_string"]));
-        cells.push(text(&v["review_required"]));
+        let mut cells = basics(&v, title.into_owned());
         for g in [t, p, i] { cells.push(g.join(" ")) }
         out.rows.push(Row { epw, ours, cells });
     }
+}
+fn basics(v: &Value, title: String) -> Vec<String> {
+    let mut cells: Vec<String> = ["item_id", "ithaka_doi", "published_date", "is_part_of", "issue_volume", "issue_number", "content_type", "content_subtype"]
+        .iter().map(|k| text(&v[*k])).collect();
+    cells.push(title);
+    cells.push(text(&v["creators_string"]));
+    cells.push(text(&v["review_required"]));
+    cells
 }
 fn text(v: &Value) -> String {
     match v {
@@ -116,21 +175,30 @@ fn csv_line(w: &mut impl Write, cells: &[String]) -> std::io::Result<()> {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let a: Vec<String> = std::env::args().collect();
-    if a.len() != 3 { eprintln!("usage: jstor-titles <file.jsonl.gz> <output folder>"); std::process::exit(2) }
+    let stop = |m: String| -> ! { eprintln!("{m}\n{USAGE}"); std::process::exit(2) };
+    let args = read_args(std::env::args().skip(1)).unwrap_or_else(|m| stop(m));
+    if args.help { println!("{USAGE}\n\n  -k, --keyword KEYWORD     keep titles with this keyword; may be repeated\n  -f, --keyword-file FILE   read keywords from a file, one per line; # starts a comment line\n\nA keyword matches whole words in any case. famin* also matches famine and famines.\n\"bengal + malaria\" needs both. Without keywords, the built-in lists are used."); return Ok(()) }
+    let mut words = args.words;
+    for f in &args.files {
+        words.extend(keyword_lines(&std::fs::read_to_string(f).map_err(|e| format!("cannot read the keyword file {f}: {e}"))?));
+    }
+    if words.is_empty() && !args.files.is_empty() { stop("the keyword file has no keywords in it".into()) }
+    let own: Vec<Keyword> = words.iter().map(|w| Keyword::new(w)).collect::<Result<_, _>>().unwrap_or_else(|m| stop(m));
+    let own = Arc::new(own);
+    let a = ["", &args.paths[0], &args.paths[1]];
     let start = std::time::Instant::now();
     let mut magic = [0u8; 2];
-    let zipped = File::open(&a[1])?.read(&mut magic)? == 2 && magic == [0x1f, 0x8b];
-    let file = BufReader::with_capacity(1 << 20, File::open(&a[1])?);
+    let zipped = File::open(a[1])?.read(&mut magic)? == 2 && magic == [0x1f, 0x8b];
+    let file = BufReader::with_capacity(1 << 20, File::open(a[1])?);
     let mut input: Box<dyn Read> = if zipped { Box::new(MultiGzDecoder::new(file)) } else { Box::new(file) };
 
     let workers = std::thread::available_parallelism()?.get().saturating_sub(2).max(1);
     let (tx, rx) = mpsc::sync_channel::<(usize, Vec<u8>)>(workers * 2); // bounded, so memory stays small
     let rx = Arc::new(Mutex::new(rx));
     let pool: Vec<_> = (0..workers).map(|_| {
-        let rx = Arc::clone(&rx);
+        let (rx, own) = (Arc::clone(&rx), Arc::clone(&own));
         std::thread::spawn(move || {
-            let (f, mut done) = (Finder::new(), Vec::new());
+            let (f, mut done) = (Finder::new(own), Vec::new());
             loop {
                 let got = rx.lock().unwrap().recv();
                 let Ok((n, buf)) = got else { return done };
@@ -160,9 +228,28 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     for t in pool { parts.extend(t.join().map_err(|_| "a worker stopped")?) }
     parts.sort_by_key(|p| p.0); // keep the file's own order
 
-    let dir = std::path::Path::new(&a[2]);
+    let dir = std::path::Path::new(a[2]);
     std::fs::create_dir_all(dir)?;
     let make = |f: &str| File::create(dir.join(f)).map(BufWriter::new);
+    if !own.is_empty() {
+        let (mut m, mut mi) = (make("keyword-matches.csv")?, make("keyword-ids.txt")?);
+        let head: Vec<String> = "item_id,doi,date,source,volume,issue,type,subtype,title,authors,needs_review,keywords".split(',').map(String::from).collect();
+        csv_line(&mut m, &head)?;
+        let (mut lines, mut bad, mut found) = (0, 0, 0);
+        let mut each: Vec<(&str, u64)> = own.iter().map(|k| (k.name.as_str(), 0)).collect();
+        for (_, p) in parts {
+            lines += p.lines; bad += p.bad;
+            for r in p.rows {
+                found += 1; csv_line(&mut m, &r.cells)?; writeln!(mi, "{}", r.cells[0])?;
+                for (k, c) in own.iter().zip(each.iter_mut()) { if k.hits(&r.cells[8]) { c.1 += 1 } }
+            }
+        }
+        m.flush()?; mi.flush()?;
+        println!("{lines} lines, {:.1} GB unzipped, {bad} unreadable, {:.1} seconds", bytes as f64 / 1e9, start.elapsed().as_secs_f64());
+        println!("{found} items match");
+        for (k, c) in each { println!("{c:>9}  {k}") }
+        return Ok(())
+    }
     let (mut e, mut o) = (make("jstor-epw-all.csv")?, make("jstor-other-journals.csv")?);
     let (mut ei, mut oi) = (make("jstor-epw-ids.txt")?, make("jstor-other-ids.txt")?);
     let head: Vec<String> = "item_id,doi,date,source,volume,issue,type,subtype,title,authors,needs_review,subjects,places,ideas".split(',').map(String::from).collect();
@@ -193,7 +280,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    fn run(l: &str) -> Out { let mut o = Out::default(); Finder::new().line(l.as_bytes(), &mut o); o }
+    fn run(l: &str) -> Out { with(&[], l) }
+    fn with(k: &[&str], l: &str) -> Out { let mut o = Out::default(); Finder::new(Arc::new(k.iter().map(|k| Keyword::new(k).unwrap()).collect())).line(l.as_bytes(), &mut o); o }
     #[test] fn keeps_every_epw_item() { let o = run(r#"{"item_id":"1","title":"Money","is_part_of":"Economic and Political Weekly"}"#); assert!(o.rows[0].epw && !o.rows[0].ours) }
     #[test] fn ignores_a_mention_of_epw() { assert!(run(r#"{"title":"On the Economic and Political Weekly","is_part_of":"X"}"#).rows.is_empty()) }
     #[test] fn needs_place_and_subject() {
@@ -203,11 +291,32 @@ mod tests {
     }
     #[test] fn ideas_count_anywhere() { assert!(run(r#"{"title":"Malthus in Africa"}"#).rows[0].ours) }
     #[test] fn misleading_phrases() {
-        let f = Finder::new();
+        let f = Finder::new(Arc::default());
         assert!(tags(&f.topics, "Operation Flood").is_empty());
         assert_eq!(tags(&f.topics, "Operation Flood and the 1978 floods"), ["shock"]);
         assert!(tags(&f.places, "Bay of Bengal").is_empty());
         assert_eq!(tags(&f.places, "Rural West Bengal"), ["WB"]);
     }
     #[test] fn odd_lines() { assert_eq!(run("{broken").bad, 1); assert_eq!(run(r#"{"title":["Rice","Java"],"is_part_of":null}"#).rows.len(), 1); assert_eq!(run("  ").lines, 0) }
+    fn hit(k: &str, title: &str) -> bool { Keyword::new(k).unwrap().hits(title) }
+    #[test] fn keywords_are_whole_words_in_any_case() {
+        assert!(hit("malaria", "MALARIA in Ceylon")); assert!(!hit("rice", "The Price of Tea")); assert!(!hit("famin", "Famine"));
+        assert!(hit("famin*", "Famines in Bengal")); assert!(hit("birth  rate", "The birth rate")); assert!(hit("C.P.I.(M)", "The C.P.I.(M) in Bengal"));
+        assert!(!hit("a.c", "abc")); // punctuation is plain text, not a pattern
+    }
+    #[test] fn plus_needs_both() { assert!(hit("bengal + malaria", "Malaria in Bengal")); assert!(!hit("bengal + malaria", "Rice in Bengal")) }
+    #[test] fn keywords_replace_the_lists() {
+        let l = r#"{"title":"Malaria in Peru"}"#;
+        assert!(run(l).rows.is_empty()); assert_eq!(with(&["cocoa", "malaria", "peru"], l).rows[0].cells.last().unwrap(), "malaria; peru");
+        assert!(with(&["cocoa"], r#"{"title":"Money","is_part_of":"Economic and Political Weekly"}"#).rows.is_empty());
+    }
+    #[test] fn unusable_keywords_are_refused() { for k in ["", "*", " + ", "bengal + *"] { assert!(Keyword::new(k).is_err(), "{k}") } }
+    #[test] fn keyword_file() { assert_eq!(keyword_lines("\u{feff}# mine\r\nmalaria\r\n\r\n  bengal + famin*  \n"), ["malaria", "bengal + famin*"]) }
+    #[test] fn arguments() {
+        let go = |s: &[&str]| read_args(s.iter().map(|s| s.to_string()));
+        let a = go(&["-k", "rice", "in", "--keyword=tea", "-f", "w.txt", "out"]).unwrap();
+        assert_eq!((a.words, a.files, a.paths), (vec!["rice".to_string(), "tea".into()], vec!["w.txt".to_string()], vec!["in".to_string(), "out".into()]));
+        assert!(go(&["in", "out"]).unwrap().words.is_empty()); assert!(go(&["--", "-in", "out"]).is_ok()); assert!(go(&["-h"]).unwrap().help);
+        for bad in [&["in"][..], &["-x", "in", "out"], &["in", "out", "-k"], &["in", "out", "more"]] { assert!(go(bad).is_err()) }
+    }
 }

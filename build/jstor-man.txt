@@ -2,11 +2,11 @@ NAME
      jstor-titles - pick titles out of JSTOR's metadata file
 
 SYNOPSIS
-     jstor-titles file folder
+     jstor-titles [-k keyword] [-f keywordfile] file folder
 
 DESCRIPTION
      jstor-titles reads JSTOR's metadata file, one JSON record per line,
-     zipped with gzip or plain.  It writes four files into folder, which is
+     zipped with gzip or plain.  It writes its results into folder, which is
      created if needed.
 
      It picks every item in the Economic and Political Weekly or The Economic
@@ -14,7 +14,35 @@ DESCRIPTION
      our places and one of our subjects, or one of our ideas, such as Malthus.
 
      It reads titles and other catalog details, never articles.  It does not
-     use the internet.  There are no options.
+     use the internet.
+
+     With -k or -f it uses your keywords in place of the built-in lists, and
+     searches every source.  A title is kept if any keyword matches.
+
+     The options are:
+
+     -k, --keyword keyword
+             Look for this keyword.  May be repeated.
+
+     -f, --keyword-file file
+             Read keywords from a file, one per line.  Blank lines and lines
+             starting with # are skipped.  May be repeated.
+
+     -h, --help
+             Print a short help text.
+
+KEYWORDS
+     A keyword matches whole words, in upper or lower case.
+
+     birth rate
+             That exact phrase.
+
+     famin*  Any word that starts this way, such as famine.
+
+     malaria + bengal
+             Both parts, in any order.
+
+     Quote a keyword that has a space or a star.
 
 FILES
      Files with these names in folder are replaced without asking.
@@ -31,16 +59,23 @@ FILES
      jstor-other-ids.txt
              IDs of those items.
 
+     keyword-matches.csv, keyword-ids.txt
+             The results when you give keywords. The four files above are then
+             left alone.
+
 EXIT STATUS
-     0       All four files were written.
+     0       The results were written.
 
      1       The input could not be read, or was cut off, or the results could
              not be written.
 
-     2       The wrong number of arguments was given.
+     2       The arguments or a keyword could not be used.
 
 EXAMPLES
-           jstor-titles jstor_metadata_2026-12-24.jsonl.gz results
+           jstor-titles metadata.jsonl.gz results
+           jstor-titles -k Bolpur -k "malaria + bengal" metadata.jsonl.gz
+           results
+           jstor-titles -f words.txt metadata.jsonl.gz results
 
 CAVEATS
      It matches words in titles, almost all in English.  Some picks are off
