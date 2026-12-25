@@ -95,7 +95,7 @@ UL('A yearly income series for West Bengal, rebuilt from state accounts on one b
 CODE='<div class="head"><h1>Code guide</h1><p class="lede">For software engineers. The page is one static HTML file, built with standard Python and plain JavaScript. The causal toolkit is a separate Rattle program.</p></div>'+top([('c-run','Build it'),('c-map','File map'),('c-data','Data format'),('c-chart','Add a chart'),('c-check','Checks'),('c-traps','Traps'),('c-tool','Rattle toolkit'),('c-proof','Proofs'),('c-own','Credits')])+''.join([
 H('c-run','Build it',
 P('You need Python 3.8 or later and no packages. Run these from the top folder. The order matters, because the mammal weights read one file that <code>data.py</code> writes, and <code>data.py</code> reads the result.'),
-code('''python3 fetch.py            # downloads about 130 MB into raw/
+code('''python3 fetch.py            # downloads about 90 MB into raw/
 python3 build/world.py      # 105-country check  -> build/world.json
 python3 build/data.py       # chart data         -> build/data.json
 python3 build/biomass.py    # mammal weights     -> build/biomass.json
@@ -209,7 +209,6 @@ H('r-data','Data sets',refs(
 simple('Kummu M and others. District and province income, version of 1990–2024. Zenodo record 18429133. CC BY 4.0.','https://doi.org/10.5281/zenodo.18429133','Income in the small places and cities'),
 simple('Maddison Project Database 2023. CC BY 4.0.','https://doi.org/10.34894/INZBF2','National income'),
 simple('FAOSTAT, UN Food and Agriculture Organization.','https://www.fao.org/faostat/','Nutrient budgets, rice methane, irrigated land and livestock'),
-simple('UNICEF, Child Mortality Estimates, subnational. UNICEF asks for permission before anyone reposts this data.','https://data.unicef.org','Child deaths in Chapai Nawabganj and Dhaka districts'),
 simple('UN World Urbanization Prospects, 2018 and 2025 editions.','https://population.un.org/wup/','City populations'),
 simple('UN World Population Prospects.','https://population.un.org/wpp/','Births per woman and population paths'),
 simple('Permanent Service for Mean Sea Level, tide gauge trends.','https://psmsl.org','Sea level at eight gauges'),

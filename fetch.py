@@ -1,4 +1,4 @@
-"""Download the source files into raw/. Standard library only. About 130 MB."""
+"""Download the source files into raw/. Standard library only. About 90 MB."""
 import concurrent.futures as cf, csv, io, os, urllib.request, urllib.parse, zipfile
 os.makedirs('raw/owid', exist_ok=True); os.makedirs('raw/fao', exist_ok=True); os.makedirs('raw/ne', exist_ok=True)
 def get(url, to, headers={}):
@@ -20,7 +20,6 @@ for n in (1, 2): J.append((f'https://zenodo.org/api/records/18429133/files/tabul
 J.append(('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson', 'raw/ne/c50.geojson'))
 FAO = ['Environment_Cropland_nutrient_budget', 'Emissions_crops', 'Inputs_LandUse', 'Production_Crops_Livestock']
 for n in FAO: J.append((urllib.parse.quote(f'https://bulks-faostat.fao.org/production/{n}_E_All_Data_(Normalized).zip', safe=':/()'), f'raw/fao/{n}.zip'))
-J.append(('https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME_SUBNATIONAL,1.0/all?format=csv&labels=both', 'raw/cme-sub.csv'))
 bad = 0
 with cf.ThreadPoolExecutor(8) as ex:
     fs = {ex.submit(get, *j): j for j in J}

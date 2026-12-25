@@ -9,7 +9,6 @@ The license of this folder covers our code and our own work. The underlying figu
 | FAOSTAT | Fertilizer, land, livestock, methane, irrigation | CC BY 4.0, unless a dataset says otherwise |
 | World Bank Open Data | Income, births, trade, air, savings | See the World Bank terms of use for datasets |
 | Our World in Data | Energy, land use, solar, body mass, population | Its own work is CC BY. The original sources keep their terms: Energy Institute, U.S. EIA, HYDE, IRENA, Ember, Global Carbon Project, NCD-RisC, UN |
-| UNICEF, CME_SUBNATIONAL | Child deaths, two districts | Reposting needs permission. Not included; `fetch.py` downloads it from UNICEF |
 | Natural Earth | Map outline | Public domain |
 | UN World Urbanization Prospects | City sizes | See the UN terms |
 | PSMSL; Becker and others 2020; Jaroenongard 2021 | Sea level | Cite the papers and PSMSL |

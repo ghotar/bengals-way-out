@@ -119,14 +119,6 @@ A1,A2='tabulated_adm1_gdp_perCapita.csv','tabulated_adm2_gdp_perCapita.csv'
 rural=[('WB','Birbhum',A2,lambda x:x['GID_2']=='IND.36.4_1','IND'),('BD','Chapai Nawabganj',A2,lambda x:x['GID_2']=='BGD.5.5_1','BGD'),('CT','Kamphaeng Phet',A1,lambda x:x['Subnat'].startswith('Kam') and x['iso3']=='THA','THA'),('JV','Klaten',A2,lambda x:x['GID_2']=='IDN.10.14_1','IDN')]
 city=[('WB','Kolkata',A2,lambda x:x['GID_2']=='IND.36.11_1','IND'),('BD','Dhaka',A2,lambda x:x['GID_2']=='BGD.3.1_1','BGD'),('CT','Bangkok',A1,lambda x:x['Subnat'].startswith('Bangkok'),'THA'),('JV','Jakarta',A1,lambda x:x['Subnat'].startswith('Jakarta'),'IDN')]
 D['rural']=[S(k,pl(f,t,i),'line',0,n) for k,n,f,t,i in rural];D['city']=[S(k,pl(f,t,i),'line',0,n) for k,n,f,t,i in city]
-cme=collections.defaultdict(list)
-for x in csv.DictReader(open(R+'cme-sub.csv')):
-    if x['INDICATOR']=='MRY0T4' and x['Sex']=='Total' and 'IGME' in x['Series Name'] and x['Wealth Quintile']=='Total' and ('awabganj' in x['Geographic area'] or 'Dhaka' in x['Geographic area'] or 'Rajshahi' in x['Geographic area']):
-        cme[(x['Geographic area'],x['Administrative level'])].append((int(x['TIME_PERIOD'][:4]),float(x['OBS_VALUE'])))
-print({k:(len(v),v[0]) for k,v in cme.items()})
-def pick(s): 
-    k=[q for q in cme if s in q[0] and '2' in q[1]] or [q for q in cme if s in q[0]]; return sorted(set(cme[k[0]]))
-D['placeu5']=[S('BD',pick('awabganj'),'line',1,'Chapai Nawabganj'),S('BD',pick('Dhaka'),'thin',1,'Dhaka district')]
 # tests
 jp={1961:63.06,1971:76.09,1980:91.27,1990:107.58,2000:121.35,2010:136.61,2020:151.59}
 G=[]
@@ -188,7 +180,7 @@ def at(n,ys):
     for s in [z for z in D[n] if z.get('p') or z.get('v')]:
         q=dict(s['p']) if 'p' in s else {s['y0']+i:v for i,v in enumerate(s['v'])}
         print(' ',n,s['k'],s.get('name',''),s['kind'],[(y,q[y]) for y in ys if y in q],'last',max(q),q[max(q)])
-for n,ys in dict(rural=(1990,2010),city=(1990,2010),placeu5=(2000,),nshare=(1961,1990),nsur=(1961,1990),ch4=(1961,1990),irr=(1961,1990),N=(1990,),riceyield=(1961,1990),fossil=(1971,1990),tfr=(1950,1970,1990),density=(1950,1990),invest=(1970,1990),exports=(1970,1990),manuf=(1970,1990),farmjobs=(1991,),ans=(1990,),pm=(1990,),life=(1960,1990),u5=(1960,1990),vote=(1970,1991),literacy=(1961,1981),shared=()).items(): at(n,ys)
+for n,ys in dict(rural=(1990,2010),city=(1990,2010),nshare=(1961,1990),nsur=(1961,1990),ch4=(1961,1990),irr=(1961,1990),N=(1990,),riceyield=(1961,1990),fossil=(1971,1990),tfr=(1950,1970,1990),density=(1950,1990),invest=(1970,1990),exports=(1970,1990),manuf=(1970,1990),farmjobs=(1991,),ans=(1990,),pm=(1990,),life=(1960,1990),u5=(1960,1990),vote=(1970,1991),literacy=(1961,1981),shared=()).items(): at(n,ys)
 for k in('growth','noshock','cum'): print(k,D[k])
 print({k:(v[0],v[-1]) for k,v in D['land'].items()})
 for c in D['crowd']: print(c['k'],[t for t in c['t'] if t[0] in(1950,1970,1990,2010,2025)])

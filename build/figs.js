@@ -9,7 +9,6 @@ FIG.map={d:c=>{const W=c.clientWidth,H=Math.round(W*(W<520?1.02:.62)),bb=W<520?[
 FIG.places={d:c=>multi(c,[q=>line(q,{title:'Small places',s:D.rural,y:[1000,80000],log:1,fmt:F.usdk,tf:F.usd,h:320}),q=>line(q,{title:'Cities',s:D.city,y:[1000,80000],log:1,fmt:F.usdk,tf:F.usd,h:320})],320),t:()=>tLine([...D.rural,...D.city])};
 {const R=[['WB','Birbhum, 2001 (est.)',58,56],['WB','Kolkata, 2001 (est.)',75,74],['WB','West Bengal, 2001 (est.)',69,65],['CT','Kamphaeng Phet, 2023',78.4,70.8],['CT','Bangkok, 2023',83.5,77],['JV','Klaten, 2024',79.3,75.6],['JV','Jakarta, 2024',76.3,72.1],['BD','Nawabganj',null],['BD','Dhaka',null]];
 FIG.placelife={d:c=>rows(c,{x:[52,86],rows:R.map(r=>r[2]==null?{k:r[0],n:r[1],v:null,miss:r[1]==='Nawabganj'?'No figure; Rajshahi division 73.9 (2016)':'No figure found'}:{k:r[0],n:r[1],v:r[2],v2:r[3],lo:r[3],hi:r[2],t:r[2]+' / '+r[3],tip:[['Women',r[2]],['Men',r[3]]]}),pr:86,lw:190}),t:()=>[['Place and year','Women','Men'],...R.map(r=>[r[1],r[2]??'none found',r[3]??'none found'])]}}
-L('placeu5',{s:D.placeu5,y:[0,90],tf:F.n1});
 L('cities',{s:D.cities,y:[0,55],fmt:v=>v+'m',tf:v=>v.toFixed(1)+'m',vl:[[2025,'projected']]});
 L('distdens',{s:D.distdens,y:[0,1900],labw:190});
 L('density',{s:D.density,y:[100,3500],log:1});

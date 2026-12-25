@@ -6,7 +6,7 @@ Were West Bengal and Bangladesh in a Malthusian trap? This compares them with Ja
 
 You need Python 3.8 or later. No packages are needed.
 
-    python3 fetch.py            # downloads about 130 MB from the original sources
+    python3 fetch.py            # downloads about 90 MB from the original sources
     python3 build/world.py      # the 105-country crowding check
     python3 build/data.py
     python3 build/biomass.py
@@ -17,7 +17,7 @@ The rebuilt page has no Colonial records tab. Sources revise their data, so a la
 
 ## What is here
 
-- `chart-data.json`: the numbers behind the charts, except one UNICEF series (see `SOURCES.md`)
+- `chart-data.json`: the numbers behind the charts
 - `data/`: tables made for this project, from published figures and our estimates
 - `data/colonial/`: cleaned Bengal records, 1863 to 1945, with their own notes
 - `build/`: the code. `page.py` holds the story, `tabs.py` the Methods, Code guide and References tabs, and `figs.js` the charts
