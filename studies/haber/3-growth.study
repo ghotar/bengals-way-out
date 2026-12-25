@@ -1,0 +1,7 @@
+task = regression
+title = Growth in the five years after more nitrogen
+data = data/haber-panel.csv
+outcome = growth
+terms = ln_n, C(period)
+same_place = country
+cluster = country

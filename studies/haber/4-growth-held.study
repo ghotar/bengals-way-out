@@ -1,0 +1,7 @@
+task = regression
+title = The same, holding child deaths, income and schooling
+data = data/haber-panel.csv
+outcome = growth
+terms = ln_n, ln_child, ln_income, school, C(period)
+same_place = country
+cluster = country

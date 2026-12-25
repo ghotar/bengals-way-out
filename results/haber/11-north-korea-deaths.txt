@@ -1,0 +1,54 @@
+North Korea after it lost its nitrogen: deaths per 100,000 people a year (UN estimates)
+
+A mix of other places that tracked North Korea before 1994:
+  Afghanistan                0.0%
+  Armenia                    0.0%
+  Azerbaijan                 0.0%
+  Bangladesh                 0.0%
+  Cambodia                   0.1%
+  China                      7.7%
+  Georgia                    3.1%
+  Hong Kong                  0.0%
+  India                      0.0%
+  Indonesia                  0.0%
+  Iran                       0.0%
+  Iraq                       0.0%
+  Israel                     0.0%
+  Japan                     23.9%
+  Jordan                    32.2%
+  Kazakhstan                 0.0%
+  Kyrgyzstan                 0.0%
+  Laos                       0.0%
+  Lebanon                    0.0%
+  Malaysia                   5.7%
+  Mongolia                   0.0%
+  Myanmar                    0.0%
+  Nepal                      0.0%
+  Pakistan                   0.0%
+  Palestine                  0.0%
+  Philippines                0.0%
+  Saudi Arabia               0.0%
+  Singapore                  0.0%
+  South Korea                0.0%
+  Sri Lanka                  5.1%
+  Syria                      0.9%
+  Taiwan                    19.9%
+  Tajikistan                 1.5%
+  Thailand                   0.0%
+  Turkey                     0.0%
+  Turkmenistan               0.0%
+  Uzbekistan                 0.0%
+  Vietnam                    0.0%
+  Yemen                      0.0%
+    time     actual        mix        gap
+    1975      691.8      686.3        5.5
+    1980      610.5      613.2       -2.7
+    1985      571.2      572.7       -1.5
+    1990      565.0      561.9        3.1
+    1995     1004.9      578.9      426.0
+    2000     1069.3      578.4      490.9
+    2005      846.1      608.7      237.4
+Mean gap from 1994 on: 372.77.
+Typical miss before the change: 4.0. A later gap no larger than this means nothing.
+A larger gap can still be chance. Pretending that each donor had the change instead, 0 of 39 stand out at least as much.
+  If the change did nothing, that would be 0 or fewer about 2 times in 100.

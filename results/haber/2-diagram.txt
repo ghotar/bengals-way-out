@@ -1,0 +1,8 @@
+What to adjust for when asking whether nitrogen drives growth
+
+Any one of these is enough to adjust for:
+  Development, Growth before
+Don't adjust for Harvest: the treatment affects it.
+Don't adjust for Deaths: the treatment affects it.
+Don't adjust for Income later: the treatment affects it.
+Don't adjust for Births: the treatment affects it.

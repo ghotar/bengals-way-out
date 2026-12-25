@@ -1,0 +1,7 @@
+task = synthetic
+title = North Korea after it lost its nitrogen: cereal yield, hundredths of a tonne per hectare
+data = data/haber-prk-yield.csv
+time = year
+target = North Korea
+donors = Afghanistan, Bangladesh, Cambodia, China, India, Indonesia, Iran, Iraq, Israel, Japan, Jordan, Laos, Lebanon, Malaysia, Mongolia, Myanmar, Nepal, Pakistan, Philippines, Saudi Arabia, South Korea, Sri Lanka, Syria, Taiwan, Thailand, Turkey, Vietnam, Yemen
+change = 1994

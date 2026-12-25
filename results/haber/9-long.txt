@@ -1,0 +1,38 @@
+Change in natural growth, 1961-65 to 2006-10, for each step up in nitrogen
+
+Note: 23 of 101 rows lack a needed value and are left out.
+Rows: 78. The same rows are used in every line.
+  adjusted for                                           effect   95% interval
+  nothing                                                -0.623   -2.536 to 1.291
+  starting growth                                         0.127   -1.816 to 2.070
+  income                                                 -0.924   -2.989 to 1.141
+  starting growth, income                                 0.039   -1.842 to 1.920
+  child deaths                                           -1.215   -3.232 to 0.801
+  starting growth, child deaths                          -0.440   -1.967 to 1.087
+  income, child deaths                                   -1.245   -3.240 to 0.750
+  starting growth, income, child deaths                  -0.452   -1.989 to 1.086
+  schooling                                              -1.021   -3.049 to 1.006
+  starting growth, schooling                             -0.046   -1.714 to 1.622
+  income, schooling                                      -1.027   -3.084 to 1.030
+  starting growth, income, schooling                     -0.042   -1.755 to 1.671
+  child deaths, schooling                                -1.225   -3.247 to 0.796
+  starting growth, child deaths, schooling               -0.386   -1.927 to 1.155
+  income, child deaths, schooling                        -1.250   -3.255 to 0.755
+  starting growth, income, child deaths, schooling       -0.403   -1.950 to 1.145
+  region                                                  0.375   -1.973 to 2.722
+  starting growth, region                                 0.946   -1.274 to 3.167
+  income, region                                          0.319   -2.112 to 2.749
+  starting growth, income, region                         0.840   -1.356 to 3.036
+  child deaths, region                                   -0.099   -2.585 to 2.388
+  starting growth, child deaths, region                   0.297   -1.651 to 2.245
+  income, child deaths, region                           -0.175   -2.652 to 2.302
+  starting growth, income, child deaths, region           0.244   -1.703 to 2.190
+  schooling, region                                       0.164   -2.375 to 2.704
+  starting growth, schooling, region                      0.395   -1.659 to 2.449
+  income, schooling, region                               0.168   -2.381 to 2.717
+  starting growth, income, schooling, region              0.393   -1.671 to 2.458
+  child deaths, schooling, region                        -0.039   -2.513 to 2.434
+  starting growth, child deaths, schooling, region        0.263   -1.705 to 2.232
+  income, child deaths, schooling, region                -0.115   -2.589 to 2.360
+  all of them                                             0.205   -1.761 to 2.172
+Wrote results/haber/long.csv

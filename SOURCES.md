@@ -22,6 +22,8 @@ The license of this folder covers our code and our own work. The underlying figu
 | PSMSL; Becker and others 2020; Jaroenongard 2021 | Sea level | Cite the papers and PSMSL |
 | Gapminder, Systema Globalis; World Bank SP.DYN.SMAM.FE | Women's age at first marriage | CC BY 4.0. Downloaded by `fetch.py` |
 | Mitchell, *International Historical Statistics*, through Our World in Data | Births and deaths before 1950 | Downloaded by `fetch.py`, not included here. Cite Mitchell (2013) |
+| UN World Population Prospects and FAO, through Our World in Data | Births, deaths, nitrogen, yields and calories by country (`data/haber-*.csv`) | CC BY 4.0 for Our World in Data's work. Cite the UN and FAO |
+| Erisman and others 2008; Smil, through Our World in Data | People fed by synthetic nitrogen | CC BY 4.0. Cite the authors |
 | Filmer, Friedman and Schady (2009), *World Bank Economic Review* 23(3) | Son preference, a few published figures | Cite the article |
 | *The Economic Weekly* and *Economic and Political Weekly*, epw.in | Our counts of title words by issue | Titles are not included. The magazine's terms do not allow it |
 | National censuses, partly through Wikipedia, citypopulation.de and statoids.com | District populations | Cite the census |

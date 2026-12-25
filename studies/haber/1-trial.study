@@ -1,0 +1,10 @@
+task = trial
+title = Does more synthetic nitrogen make a population grow faster?
+who = Countries with at least a million people in 1965
+strategies = Raise nitrogen per hectare in one five-year period, or keep it level
+assignment = By history, not by lot. Stand-ins for the lot: the country itself, the period, child deaths, income and schooling before
+start = Each five-year period from 1966
+end = 2020
+outcome = Births less deaths per 1,000 people a year in the five years after. UN estimates
+contrast = The effect of the nitrogen actually used
+analysis = Regression within country and period, errors clustered by country

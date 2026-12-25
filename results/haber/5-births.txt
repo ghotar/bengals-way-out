@@ -1,0 +1,19 @@
+Births in the five years after
+
+Note: 224 of 1540 rows lack a needed value and are left out.
+People are compared only with others in the same `country`.
+Standard errors allow for clusters by `country` (140 of them).
+Rows: 1316. R squared: 0.952.
+  term                          estimate     error   95% interval
+  (constant)                     57.0007    0.4750   56.0697 to 57.9318
+  ln_n                           -2.0428    0.4684   -2.9608 to -1.1248
+  period=p1971                   -0.9138    0.3264   -1.5534 to -0.2741
+  period=p1976                   -1.8086    0.5711   -2.9280 to -0.6893
+  period=p1981                   -2.5703    0.6783   -3.8998 to -1.2409
+  period=p1986                   -3.8505    0.7810   -5.3812 to -2.3197
+  period=p1991                   -5.9409    0.8296   -7.5669 to -4.3148
+  period=p1996                   -8.4707    0.9138   -10.2617 to -6.6796
+  period=p2001                   -9.9334    0.9592   -11.8135 to -8.0533
+  period=p2006                  -10.3805    0.9753   -12.2921 to -8.4689
+  period=p2011                  -11.2315    0.9927   -13.1771 to -9.2858
+  period=p2016                  -12.7075    1.0710   -14.8067 to -10.6083

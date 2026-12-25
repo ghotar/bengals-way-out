@@ -2,3 +2,5 @@ raw/
 index.html
 build/data.json
 build/data2.json
+data/haber-parts/
+__pycache__/

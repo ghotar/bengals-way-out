@@ -1,0 +1,19 @@
+Deaths in the five years after
+
+Note: 224 of 1540 rows lack a needed value and are left out.
+People are compared only with others in the same `country`.
+Standard errors allow for clusters by `country` (140 of them).
+Rows: 1316. R squared: 0.718.
+  term                          estimate     error   95% interval
+  (constant)                     21.6749    0.3553   20.9785 to 22.3713
+  ln_n                           -0.9012    0.3387   -1.5649 to -0.2374
+  period=p1971                   -0.3710    0.3292   -1.0163 to 0.2742
+  period=p1976                   -0.9309    0.6253   -2.1565 to 0.2948
+  period=p1981                   -1.9712    0.4948   -2.9410 to -1.0014
+  period=p1986                   -2.6708    0.5872   -3.8217 to -1.5198
+  period=p1991                   -2.8824    0.7298   -4.3129 to -1.4519
+  period=p1996                   -3.7940    0.7066   -5.1788 to -2.4091
+  period=p2001                   -4.4532    0.7425   -5.9085 to -2.9979
+  period=p2006                   -4.9530    0.7804   -6.4826 to -3.4235
+  period=p2011                   -5.3887    0.8114   -6.9791 to -3.7984
+  period=p2016                   -5.2382    0.8845   -6.9719 to -3.5045

@@ -1,0 +1,7 @@
+task = regression
+title = The check: does nitrogen show up in cereal yields?
+data = data/haber-panel.csv
+outcome = yield_t
+terms = ln_n, C(period)
+same_place = country
+cluster = country

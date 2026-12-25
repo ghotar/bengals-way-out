@@ -1,0 +1,19 @@
+The check: does nitrogen show up in cereal yields?
+
+Note: 238 of 1540 rows lack a needed value and are left out.
+People are compared only with others in the same `country`.
+Standard errors allow for clusters by `country` (138 of them).
+Rows: 1302. R squared: 0.924.
+  term                          estimate     error   95% interval
+  (constant)                      0.3996    0.0784   0.2458 to 0.5533
+  ln_n                            0.3347    0.0849   0.1684 to 0.5010
+  period=p1971                    0.0828    0.0559   -0.0267 to 0.1923
+  period=p1976                    0.1325    0.0881   -0.0401 to 0.3051
+  period=p1981                    0.3181    0.1092   0.1041 to 0.5321
+  period=p1986                    0.4362    0.1238   0.1936 to 0.6788
+  period=p1991                    0.5387    0.1349   0.2743 to 0.8030
+  period=p1996                    0.6574    0.1496   0.3641 to 0.9506
+  period=p2001                    0.8702    0.1501   0.5760 to 1.1644
+  period=p2006                    1.0696    0.1548   0.7661 to 1.3730
+  period=p2011                    1.3170    0.1644   0.9946 to 1.6393
+  period=p2016                    1.4248    0.1778   1.0763 to 1.7734

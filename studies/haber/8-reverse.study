@@ -1,0 +1,7 @@
+task = regression
+title = The other way round: does fast growth bring more nitrogen?
+data = data/haber-panel.csv
+outcome = ln_n_change
+terms = growth_before, ln_n, C(period)
+same_place = country
+cluster = country

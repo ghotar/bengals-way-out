@@ -1,0 +1,7 @@
+task = regression
+title = Deaths in the five years after
+data = data/haber-panel.csv
+outcome = deaths
+terms = ln_n, C(period)
+same_place = country
+cluster = country

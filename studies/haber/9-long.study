@@ -1,0 +1,11 @@
+task = adjustments
+title = Change in natural growth, 1961-65 to 2006-10, for each step up in nitrogen
+data = data/haber-long.csv
+outcome = growth_change
+variable = ln_n_rise
+group starting growth = growth_1961
+group income = ln_income
+group child deaths = ln_child
+group schooling = school
+group region = C(region)
+output = results/haber/long.csv

@@ -1,0 +1,7 @@
+task = regression
+title = Births in the five years after
+data = data/haber-panel.csv
+outcome = births
+terms = ln_n, C(period)
+same_place = country
+cluster = country

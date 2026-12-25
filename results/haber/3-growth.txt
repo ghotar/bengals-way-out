@@ -1,0 +1,19 @@
+Growth in the five years after more nitrogen
+
+Note: 224 of 1540 rows lack a needed value and are left out.
+People are compared only with others in the same `country`.
+Standard errors allow for clusters by `country` (140 of them).
+Rows: 1316. R squared: 0.899.
+  term                          estimate     error   95% interval
+  (constant)                     35.3258    0.5161   34.3143 to 36.3373
+  ln_n                           -1.1417    0.4940   -2.1099 to -0.1734
+  period=p1971                   -0.5427    0.4656   -1.4552 to 0.3698
+  period=p1976                   -0.8777    0.8938   -2.6295 to 0.8740
+  period=p1981                   -0.5991    0.7898   -2.1471 to 0.9489
+  period=p1986                   -1.1797    0.8743   -2.8934 to 0.5340
+  period=p1991                   -3.0584    1.0112   -5.0403 to -1.0765
+  period=p1996                   -4.6767    1.0605   -6.7553 to -2.5980
+  period=p2001                   -5.4802    1.1212   -7.6777 to -3.2827
+  period=p2006                   -5.4275    1.1584   -7.6980 to -3.1571
+  period=p2011                   -5.8427    1.2053   -8.2052 to -3.4803
+  period=p2016                   -7.4693    1.2899   -9.9974 to -4.9411

@@ -1,0 +1,6 @@
+task = diagram
+title = What to adjust for when asking whether nitrogen drives growth
+diagram = Nitrogen -> Harvest -> Deaths -> Growth, Harvest -> Income later -> Births -> Growth, Medicine -> Deaths, Development -> Nitrogen, Development -> Medicine, Development -> Births, Growth before -> Nitrogen, Growth before -> Growth, Food trade -> Deaths
+hidden = Medicine
+treatment = Nitrogen
+outcome = Growth

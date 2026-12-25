@@ -1,0 +1,22 @@
+The same, holding child deaths, income and schooling
+
+Note: 541 of 1540 rows lack a needed value and are left out.
+People are compared only with others in the same `country`.
+Standard errors allow for clusters by `country` (117 of them).
+Rows: 999. R squared: 0.924.
+  term                          estimate     error   95% interval
+  (constant)                     36.2795   12.7935   11.2041 to 61.3548
+  ln_n                           -0.7744    0.4743   -1.7041 to 0.1553
+  ln_child                        1.5305    1.9288   -2.2499 to 5.3109
+  ln_income                      -1.1681    1.0855   -3.2957 to 0.9595
+  school                         -2.4282    0.4823   -3.3736 to -1.4829
+  period=p1971                    1.0778    0.3753   0.3421 to 1.8135
+  period=p1976                    2.0567    0.9779   0.1401 to 3.9733
+  period=p1981                    4.0577    0.9226   2.2494 to 5.8660
+  period=p1986                    5.0085    1.1657   2.7238 to 7.2932
+  period=p1991                    4.9374    1.5018   1.9937 to 7.8810
+  period=p1996                    4.8495    1.7334   1.4520 to 8.2470
+  period=p2001                    5.4799    1.9799   1.5993 to 9.3605
+  period=p2006                    7.0157    2.2429   2.6197 to 11.4117
+  period=p2011                    7.8640    2.4620   3.0384 to 12.6895
+  period=p2016                    7.1987    2.7057   1.8956 to 12.5019
