@@ -1,0 +1,6 @@
+title = What cut Sri Lanka's rice harvest in 2022? One possible diagram, to argue about
+task = diagram
+diagram = Dollar shortage -> Ban, Dollar shortage -> Fertilizer used, Dollar shortage -> Fuel and pesticides, World fertilizer price -> Fertilizer used, World fertilizer price -> Dollar shortage, Ban -> Fertilizer used, Ban -> Pesticides and trust, Pesticides and trust -> Rice yield, Fertilizer used -> Rice yield, Fuel and pesticides -> Rice yield, Weather -> Rice yield, Rice yield -> Rice price
+hidden = Dollar shortage
+treatment = Ban
+outcome = Rice yield

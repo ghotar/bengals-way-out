@@ -12,6 +12,7 @@ The license of this folder covers our code and our own work. The underlying figu
 | Department of Census and Statistics, Sri Lanka | Rice harvests by season, 2015 to 2025 (`data/sri-lanka-paddy-seasons.csv`) | Official statistics. Cite the department |
 | FAO trade data | Sri Lanka's rice imports (`data/sri-lanka-rice-imports.csv`) | CC BY 4.0, unless a dataset says otherwise |
 | Herdt and Capule 1983; Dalrymple 1986; World Bank 1976; Visva-Bharati study 176; Sri Lanka Department of Agriculture | New rice varieties and West Bengal's yields (`data/rice-varieties.csv`, `data/west-bengal-rice-yield.csv`) | Cite the reports |
+| FAO, through Our World in Data | Rice yields in 16 countries, 2000 to 2024 (`data/rice-yields-16-countries.csv`) | CC BY 4.0 |
 | *The Economic Weekly*, 1952 to 1962 | Figures cited from single articles (`data/economic-weekly-findings.csv`) | The articles belong to EPW and are not copied here. Read them at epw.in |
 | V-Dem, through Our World in Data | Democracy index on the Sri Lanka tab | Cite V-Dem |
 | Natural Earth | Map outline | Public domain |

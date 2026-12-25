@@ -1,0 +1,7 @@
+What cut Sri Lanka's rice harvest in 2022? One possible diagram, to argue about
+
+No set of measured variables removes the confounding. Adjusting won't do.
+Look for an instrument, a border, a sudden change, or measure a hidden variable.
+Don't adjust for Fertilizer used: the treatment affects it.
+Don't adjust for Pesticides and trust: the treatment affects it.
+Don't adjust for Rice price: the treatment affects it.

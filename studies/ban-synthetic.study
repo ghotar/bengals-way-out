@@ -1,0 +1,7 @@
+title = Sri Lanka's rice yield against a mix of 15 rice countries, change in 2022
+task = synthetic
+data = ../six-places/data/rice-yields-16-countries.csv
+time = year
+target = Sri Lanka
+donors = India, Bangladesh, Thailand, Indonesia, Vietnam, Myanmar, Cambodia, Laos, Nepal, Pakistan, Philippines, Malaysia, China, South Korea, Japan
+change = 2022
