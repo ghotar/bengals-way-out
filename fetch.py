@@ -22,6 +22,10 @@ for n in (1, 2): J.append((f'https://zenodo.org/api/records/18429133/files/tabul
 J.append(('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson', 'raw/ne/c50.geojson'))
 FAO = ['Environment_Cropland_nutrient_budget', 'Emissions_crops', 'Inputs_LandUse', 'Production_Crops_Livestock']
 for n in FAO: J.append((urllib.parse.quote(f'https://bulks-faostat.fao.org/production/{n}_E_All_Data_(Normalized).zip', safe=':/()'), f'raw/fao/{n}.zip'))
+os.makedirs('raw/marriage', exist_ok=True) # the Marriage and growth tab
+J.append((WB + '/all/indicator/SP.DYN.SMAM.FE?format=json&per_page=20000', 'raw/marriage/marriage-age-worldbank.json'))
+J.append(('https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--age_at_1st_marriage_women--by--geo--time.csv', 'raw/marriage/marriage-age-gapminder.csv'))
+for s, n in {'demographic-transition-sweden': 'mitchell-births-deaths', 'birth-rate-vs-death-rate': 'un-births-deaths', 'children-born-per-woman': 'fertility', 'child-mortality': 'child-deaths', 'population': 'population', 'gdp-per-capita-maddison-project-database': 'income', 'mean-years-of-schooling-long-run': 'schooling', 'sex-ratio-at-birth': 'sex-ratio'}.items(): J.append((OW.format(s), f'raw/marriage/{n}.csv'))
 bad = 0
 with cf.ThreadPoolExecutor(8) as ex:
     fs = {ex.submit(get, *j): j for j in J}

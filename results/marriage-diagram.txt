@@ -1,0 +1,5 @@
+Does early marriage raise births? One possible diagram, to argue about
+
+No set of measured variables removes the confounding. Adjusting won't do.
+Look for an instrument, a border, a sudden change, or measure a hidden variable.
+Don't adjust for Population growth: the treatment affects it.

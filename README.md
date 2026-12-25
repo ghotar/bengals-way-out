@@ -8,6 +8,7 @@ You need Python 3.8 or later. No packages are needed.
 
     python3 fetch.py            # downloads about 90 MB from the original sources
     python3 build/world.py      # the 105-country crowding check
+    python3 build/marriage.py   # tests for the Marriage and growth tab, and two tables it needs
     python3 build/data.py
     python3 build/biomass.py
     python3 build/data.py       # again, to add the mammal weights
@@ -20,7 +21,7 @@ The rebuilt page has no Colonial records tab. Sources revise their data, so a la
 - `chart-data.json`: the numbers behind the charts
 - `data/`: tables made for this project, from published figures and our estimates
 - `data/colonial/`: cleaned Bengal records, 1863 to 1945, with their own notes
-- `build/`: the code. `page.py` holds the story, `lanka.py` the Sri Lanka tab, `tabs.py` the Methods, Code guide and References tabs, and `figs.js` the charts
+- `build/`: the code. `page.py` holds the story, `lanka.py` the Sri Lanka tab, `growth.py` and `growth.js` the Marriage and growth tab, `weekly.py`, `weekly.js` and `weekly-heads.json` The Weekly tab, `tabs.py` the Methods, Code guide and References tabs, and `figs.js` the charts
 - `studies/`, `results/`: the weighted-mix comparison.
 
 The Colonial records tab of the page is not included, because its source states no license for its spreadsheets.
@@ -33,6 +34,9 @@ The Colonial records tab of the page is not included, because its source states 
 - Water tables, solar pumps and some irrigation scheme sizes come from press reports or encyclopedias. We did not trace them to official sources.
 - Four regions cannot prove a cause. The tests show association only.
 - Sri Lanka counts rice yield per net hectare, which makes it look about 12% higher than West Bengal's. Its FAO fertilizer figures for 2021 and 2022 are identical, so one was probably filled in.
+- Crowding means people per area of farmland. It counts land that is farmed, not all land that could be farmed.
+- The marriage tests compare countries. They do not prove a cause. Registers in India and Ceylon missed many births before 1950.
+- `epw-issue-counts.csv` and `epw-decade-words.csv` are our own counts of words in titles. The titles are not here, because the magazine's terms do not allow it. `build/epw.py` made the counts.
 - FAO irrigation for Bangladesh jumps in 2019. That is probably a change in counting.
 
 ## Authors and license

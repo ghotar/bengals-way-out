@@ -1,0 +1,124 @@
+1. For each year later that women marry:
+   births per 1,000 before 1950, same quarter century -1.78 (-2.75 to -0.80), 84 records, 24 countries
+   deaths per 1,000 before 1950 -1.34 (-1.78 to -0.90), 84 records, 24 countries
+   natural growth per 1,000 before 1950 -0.43 (-1.13 to +0.26), 84 records, 24 countries
+   births before 1950, leaving out Asia -2.88 (-4.13 to -1.63), 56 records, 17 countries
+   births before 1950, leaving out North America -1.76 (-2.74 to -0.78), 77 records, 23 countries
+   births before 1950, leaving out Europe -1.87 (-3.66 to -0.09), 51 records, 12 countries
+   births before 1950, within country +0.27 (-2.11 to +2.65), 84 records, 24 countries
+   children per woman since 1950, same decade -0.31 (-0.35 to -0.27), 1578 records, 218 countries
+   children per woman since 1950, plus child deaths, income, schooling +0.01 (-0.03 to +0.06), 1022 records, 133 countries
+   children per woman since 1950, holding only lu -0.00 (-0.04 to +0.04), 1456 records, 195 countries
+   children per woman since 1950, holding only lg -0.08 (-0.13 to -0.03), 1332 records, 165 countries
+   children per woman since 1950, holding only schooling -0.07 (-0.12 to -0.02), 1075 records, 144 countries
+   the same 1022 records, nothing held -0.33 (-0.38 to -0.27), 1022 records, 133 countries
+   countries over a million people, nothing held -0.37 (-0.42 to -0.32), 1250 records, 158 countries
+   countries over a million people, controls +0.01 (-0.04 to +0.06), 970 records, 129 countries
+   1950 to 1970, controls -0.20 (-0.34 to -0.07), 84 records, 52 countries
+   1970 to 1990, controls -0.02 (-0.12 to +0.08), 308 records, 101 countries
+   1990 to 2020, controls +0.01 (-0.04 to +0.06), 630 records, 133 countries
+   children per woman since 1950, within country and decade +0.02 (-0.02 to +0.05), 1573 records, 213 countries
+   children per woman since 1950, within country, with controls +0.04 (-0.01 to +0.09), 1014 records, 125 countries
+   natural growth since 1950, same decade -1.87 (-2.12 to -1.62), 1578 records, 218 countries
+   natural growth since 1950, with controls -0.09 (-0.39 to +0.20), 1022 records, 133 countries
+   natural growth since 1950, within country, with controls +0.27 (+0.07 to +0.46), 1014 records, 125 countries
+   children per woman, low schooling (under 4 years), same decade, child deaths and income held -0.12 (-0.29 to +0.04), 202 records, 55 countries
+   children per woman, high schooling (8 or more), same decade, child deaths and income held +0.01 (-0.02 to +0.03), 454 records, 85 countries
+   children per woman, controls, leaving out Africa +0.04 (-0.00 to +0.08), 778 records, 97 countries
+   children per woman, controls, leaving out Asia +0.02 (-0.03 to +0.07), 790 records, 99 countries
+   children per woman, controls, leaving out Europe -0.06 (-0.12 to -0.00), 711 records, 97 countries
+   children per woman, controls, leaving out North America +0.03 (-0.03 to +0.09), 887 records, 118 countries
+   children per woman, controls, leaving out Oceania +0.02 (-0.03 to +0.07), 997 records, 131 countries
+   children per woman, controls, leaving out South America +0.01 (-0.04 to +0.06), 947 records, 123 countries
+   shuffled within countries 200 times: as large 0 times
+   marriage age up one year a decade: change in children per woman in the NEXT ten years +0.00 (-0.01 to +0.02), 397 records, 186 countries
+   ... in the ten years BEFORE -0.01 (-0.03 to +0.02), 397 records, 186 countries
+2. What made populations grow: first ten recorded years against the ten years of fastest natural growth
+   Sweden 1749 to 1858 births 35.6 to 32.9, deaths 27.5 to 19.9
+   Norway 1749 to 1850 births 33.8 to 32.9, deaths 24.9 to 17.1
+   Finland 1751 to 1792 births 45.0 to 40.4, deaths 29.9 to 24.5
+   Denmark 1800 to 1901 births 31.2 to 28.4, deaths 24.3 to 14.2
+   France 1801 to 1946 births 31.9 to 19.9, deaths 27.6 to 12.8
+   Austria 1820 to 1895 births 39.3 to 36.3, deaths 28.4 to 25.1
+   Belgium 1830 to 1894 births 33.4 to 28.6, deaths 25.8 to 17.9
+   Netherlands 1840 to 1946 births 33.1 to 23.7, deaths 26.3 to 7.7
+   Sri Lanka 1847 to 1958 births 23.8 to 34.8, deaths 17.7 to 9.7
+   Chile 1850 to 1952 births 43.1 to 36.1, deaths 22.5 to 11.9
+   Spain 1858 to 1958 births 37.8 to 21.2, deaths 29.6 to 8.6
+   Romania 1859 to 1908 births 32.4 to 41.4, deaths 24.8 to 25.2
+   Greece 1860 to 1926 births 28.8 to 29.5, deaths 21.1 to 16.3
+   Russia 1861 to 1899 births 50.4 to 47.4, deaths 37.0 to 30.3
+   Hungary 1861 to 1893 births 41.5 to 39.7, deaths 33.5 to 28.0
+   Serbia 1862 to 1881 births 44.0 to 45.0, deaths 31.0 to 25.3
+   Ireland 1864 to 1971 births 26.7 to 21.6, deaths 17.4 to 10.3
+   Switzerland 1870 to 1896 births 30.6 to 28.0, deaths 23.6 to 17.7
+   Japan 1872 to 1947 births 23.7 to 25.1, deaths 17.5 to 10.0
+   Jamaica 1879 to 1957 births 36.9 to 38.8, deaths 23.4 to 9.0
+   Bulgaria 1881 to 1903 births 36.8 to 40.4, deaths 19.2 to 23.2
+   Portugal 1886 to 1957 births 31.8 to 23.9, deaths 21.9 to 10.9
+   Canada 1900 to 1952 births 30.3 to 26.4, deaths 13.4 to 8.0
+   Singapore 1900 to 1949 births 26.2 to 42.5, deaths 39.6 to 9.3
+   Mexico 1900 to 1962 births 33.6 to 45.6, deaths 32.7 to 11.0
+   Philippines 1903 to 1955 births 32.0 to 46.4, deaths 22.0 to 10.2
+   Venezuela 1904 to 1953 births 29.0 to 45.9, deaths 21.3 to 10.9
+   deaths fell more than births rose in 22 of 27 ; births were lower or level at the peak in 16
+   averages: births -0.0 deaths -9.6
+3. People in 1950 and 2020 as a multiple of 1800, against marriage age before 1950
+   Bangladesh 13.1 x2.1 by 1950, x4.0 since
+   India 13.8 x1.7 by 1950, x4.1 since
+   Nepal 15.9 x2.1 by 1950, x3.4 since
+   Azerbaijan 16.2 x3.6 by 1950, x3.3 since
+   South Korea 16.6 x2.1 by 1950, x2.6 since
+   Pakistan 16.8 x2.7 by 1950, x6.6 since
+   Armenia 17.0 x3.3 by 1950, x2.1 since
+   Egypt 18.0 x6.0 by 1950, x5.2 since
+   Kazakhstan 18.2 x3.3 by 1950, x2.9 since
+   Malaysia 18.3 x21.2 by 1950, x5.6 since
+   China 18.4 x1.6 by 1950, x2.6 since
+   Taiwan 19.2 x3.8 by 1950, x3.1 since
+   Georgia 19.6 x3.3 by 1950, x1.1 since
+   Sri Lanka 19.6 x4.5 by 1950, x2.9 since
+   Algeria 20.0 x3.6 by 1950, x4.9 since
+   Moldova 20.2 x3.5 by 1950, x1.2 since
+   Russia 20.4 x3.3 by 1950, x1.4 since
+   Ukraine 20.8 x3.3 by 1950, x1.2 since
+   Thailand 21.1 x6.8 by 1950, x3.5 since
+   Japan 21.3 x3.1 by 1950, x1.5 since
+   Albania 21.5 x3.1 by 1950, x2.3 since
+   Philippines 21.6 x7.5 by 1950, x5.9 since
+   United States 21.8 x25.7 by 1950, x2.2 since
+   Belarus 22.7 x3.0 by 1950, x1.3 since
+   Hungary 23.3 x2.9 by 1950, x1.0 since
+   Canada 23.5 x27.5 by 1950, x2.8 since
+   Greece 23.7 x3.4 by 1950, x1.4 since
+   France 24.2 x1.4 by 1950, x1.6 since
+   Slovakia 24.4 x1.6 by 1950, x1.6 since
+   Lithuania 24.7 x3.1 by 1950, x1.1 since
+   United Kingdom 24.9 x4.7 by 1950, x1.3 since
+   Finland 25.0 x5.0 by 1950, x1.4 since
+   Spain 25.3 x2.4 by 1950, x1.7 since
+   Latvia 25.7 x3.2 by 1950, x1.0 since
+   Austria 25.9 x2.3 by 1950, x1.3 since
+   Switzerland 26.1 x2.7 by 1950, x1.8 since
+   Netherlands 26.6 x5.1 by 1950, x1.7 since
+   Sweden 26.6 x2.8 by 1950, x1.5 since
+   Estonia 26.8 x3.3 by 1950, x1.2 since
+   Germany 26.8 x3.9 by 1950, x1.2 since
+   Norway 27.3 x3.6 by 1950, x1.6 since
+   1800 to 1950 without the four settler countries: each year later marriage +0.6% people (-3.1 to +4.4), 39 countries
+   1950 to 2020 without the four settler countries: each year later marriage -9.1% people (-11.1 to -6.9), 39 countries
+   India growth % a year: {'1800-1850': 0.32, '1850-1900': 0.35, '1900-1920': 0.34, '1920-1950': 0.47, '1950-1980': 2.29, '1980-2020': 1.78} children per woman 1950 5.732 marriage ages near 1950 {1945: 15.38, 1955: 15.43, 1965: 17.1} births/deaths 1950 44.1 22.7 recorded from 1911
+   Bangladesh growth % a year: {'1800-1850': 0.34, '1850-1900': 0.33, '1900-1920': 0.32, '1920-1950': 1.21, '1950-1980': 2.53, '1980-2020': 1.59} children per woman 1950 6.374 marriage ages near 1950 {1941: 13.7, 1951: 14.4, 1961: 13.9, 1965: 14.8} births/deaths 1950 46.4 27.6 recorded from 1950
+   Thailand growth % a year: {'1800-1850': 1.11, '1850-1900': 0.7, '1900-1920': 1.49, '1920-1950': 2.39, '1950-1980': 2.68, '1980-2020': 1.13} children per woman 1950 6.359 marriage ages near 1950 {1945: 21.1, 1955: 22.1, 1960: 21.6} births/deaths 1950 44.2 19.1 recorded from 1950
+   Sri Lanka growth % a year: {'1800-1850': 0.43, '1850-1900': 1.25, '1900-1920': 1.51, '1920-1950': 1.17, '1950-1980': 2.14, '1980-2020': 1.05} children per woman 1950 5.462 marriage ages near 1950 {1946: 20.7, 1953: 20.9, 1963: 22.1} births/deaths 1950 35.9 19.0 recorded from 1843
+   Indonesia growth % a year: {'1800-1850': 0.62, '1850-1900': 1.1, '1900-1920': 1.07, '1920-1950': 1.25, '1950-1980': 2.57, '1980-2020': 1.53} children per woman 1950 5.109 marriage ages near 1950 {1960: 18.6} births/deaths 1950 40.5 20.9 recorded from 1950
+   United Kingdom growth % a year: {'1800-1850': 1.86, '1850-1900': 0.82, '1900-1920': 0.63, '1920-1950': 0.25, '1950-1980': 0.39, '1980-2020': 0.45} children per woman 1950 2.224 marriage ages near 1950 {1940: 25.09, 1945: 24.08, 1948: 24.17, 1949: 24.0, 1950: 23.93, 1951: 23.78, 1952: 23.7, 1958: 22.76} births/deaths 1950 16.3 11.8 recorded from 1950
+   Japan growth % a year: {'1800-1850': 0.27, '1850-1900': 0.65, '1900-1920': 1.19, '1920-1950': 1.43, '1950-1980': 1.05, '1980-2020': 0.16} children per woman 1950 3.615 marriage ages near 1950 {1940: 23.3, 1950: 23.6, 1955: 24.7, 1960: 25.0, 1965: 24.8} births/deaths 1950 28.5 10.9 recorded from 1872
+   China growth % a year: {'1800-1850': 0.43, '1850-1900': -0.07, '1900-1920': 0.79, '1920-1950': 0.54, '1950-1980': 1.97, '1980-2020': 0.93} children per woman 1950 5.813 marriage ages near 1950 {1940: 18.21, 1941: 18.21, 1942: 18.34, 1943: 18.41, 1944: 18.46, 1945: 18.6, 1946: 18.69, 1947: 18.53, 1948: 18.59, 1949: 18.57, 1950: 18.68, 1955: 19.07, 1960: 19.57, 1965: 19.74} births/deaths 1950 41.0 23.1 recorded from 1949
+4. Shocks: years when deaths were 25% or more above the middle of the ten years around, before 1950
+   104 shock years in 3035 country years; growth lost on average 0.33 per 1,000 a year
+   year, births, deaths against normal, shocks: [[-5, 0.22, 0.02, 70], [-4, -0.18, -0.05, 69], [-3, -0.4, -0.23, 67], [-2, -0.47, -0.11, 69], [-1, -0.98, 1.08, 67], [0, -2.18, 8.68, 75], [1, -2.02, 2.74, 74], [2, 0.01, 1.48, 74], [3, -0.18, -0.62, 72], [4, -0.42, -0.71, 73], [5, -0.47, -0.55, 74], [6, -0.47, -1.02, 74], [7, -0.5, -0.95, 74], [8, -0.46, -0.64, 74], [9, -0.74, -0.81, 73], [10, -1.04, -1.15, 74]]
+5. Biology: children by age 50 for a woman married throughout, at the highest recorded rates (Hutterites), by age at marriage
+   {13: 12.4, 15: 12.4, 18: 11.5, 20: 10.9, 22: 9.8, 25: 8.2, 28: 6.7}
+6. Waiting for a son: average children if couples stop at a planned number but go on, up to a limit, until they have a son
+   plan, limit, average: [[1, 6, 1.93], [1, 8, 1.95], [2, 6, 2.44], [2, 8, 2.46], [3, 6, 3.2], [3, 8, 3.22], [4, 6, 4.08], [4, 8, 4.1], [6, 6, 6], [6, 8, 6.02]]

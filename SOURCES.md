@@ -18,6 +18,10 @@ The license of this folder covers our code and our own work. The underlying figu
 | Natural Earth | Map outline | Public domain |
 | UN World Urbanization Prospects | City sizes | See the UN terms |
 | PSMSL; Becker and others 2020; Jaroenongard 2021 | Sea level | Cite the papers and PSMSL |
+| Gapminder, Systema Globalis; World Bank SP.DYN.SMAM.FE | Women's age at first marriage | CC BY 4.0. Downloaded by `fetch.py` |
+| Mitchell, *International Historical Statistics*, through Our World in Data | Births and deaths before 1950 | Downloaded by `fetch.py`, not included here. Cite Mitchell (2013) |
+| Filmer, Friedman and Schady (2009), *World Bank Economic Review* 23(3) | Son preference, a few published figures | Cite the article |
+| *The Economic Weekly* and *Economic and Political Weekly*, epw.in | Our counts of title words by issue | Titles are not included. The magazine's terms do not allow it |
 | National censuses, partly through Wikipedia, citypopulation.de and statoids.com | District populations | Cite the census |
 | Digital South Asia Library, Statistical Abstracts of British India | Some cleaned colonial tables | No license found for the spreadsheets. Not included; see https://dsal.uchicago.edu/statistics/ |
 | Bengal census and public health reports, Internet Archive scans | Cleaned colonial tables | Historical government reports |

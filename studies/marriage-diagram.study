@@ -1,0 +1,6 @@
+title = Does early marriage raise births? One possible diagram, to argue about
+task = diagram
+diagram = Schooling -> Marriage age, Income -> Marriage age, Customs -> Marriage age, Customs -> Son preference, Customs -> Births, Schooling -> Births, Income -> Births, Income -> Schooling, Child deaths -> Births, Income -> Child deaths, Schooling -> Child deaths, Marriage age -> Births, Son preference -> Births, Births -> Population growth, Deaths -> Population growth, Income -> Deaths, Shocks -> Deaths, Child deaths -> Deaths
+hidden = Customs
+treatment = Marriage age
+outcome = Births

@@ -238,5 +238,35 @@ D['slrice']=[S('WB',[(x['year'],x['value']) for x in dp if x['place']=='West Ben
 for n in('slinc','sllife','slu5','sllit','slfert','slN','slK','slepath','slnsur','slnshare','slirr','slans','slpm','slinvest','slexports','slmanuf','slfarmjobs','slsolw','slsols','slforest','slvote','sldens','slch4','slyield','slrice','slimp','slseason'):
     if n!='slepath': at(n,(1950,1960,1961,1965,1970,1975,1980,1985,1990,2000,2010,2015,2017,2018,2019,2020,2021,2022,2023,2024))
 print(D['slgrow'],D['slcum'],D['land']['SL'][0],D['land']['SL'][-1],D['slepath'][1]['t'][0],D['slepath'][1]['t'][-1])
+# marriage, sons and growth: tests made by marriage.py
+mg=json.load(open('build/marriage.json'));bl=rd('births-deaths-long');mp=rd('marriage-panel');seen={}
+for r in mp:
+    if 1950<=int(r['year'])<=1970 and r['children_per_woman'] and r['code'] not in seen: seen[r['code']]=[r['code'],r['country'],int(r['year']),float(r['marriage_age']),float(r['children_per_woman'])]
+UNB={}
+for r in csv.DictReader(open('raw/marriage/un-births-deaths.csv')):
+    v=list(r.values())
+    if v[1] in('BGD','THA') and v[3] and v[4]: UNB.setdefault(v[1],[]).append((int(v[2]),round(float(v[3]),1),round(float(v[4]),1)))
+def tr(c,n):
+    q=UNB.get(c) or [(int(r['year']),float(r['births']),float(r['deaths'])) for r in bl if r['code']==c and int(r['year'])>=1800]
+    return {'n':n,'s':[{'k':'WB','name':'Births','kind':'line','p':[[a,b] for a,b,_ in q]},{'k':'SL','name':'Deaths','kind':'line','p':[[a,d] for a,_,d in q]}]}
+PO={}
+for r in csv.DictReader(open('raw/marriage/population.csv')):
+    v=list(r.values());PO.setdefault(v[1],{})[int(v[2])]=float(v[3])
+D['mg']={'res':mg['res'],'bio':mg['bio'],'early':sorted(mg['early'],key=lambda r:r[7]-r[5]),'ev':mg['ev'],'sons':[[a,v] for a,cap,v in mg['sons'] if cap==8],'scat':list(seen.values()),
+ 'trans':[tr(*a) for a in(('SWE','Sweden'),('JPN','Japan'),('LKA','Sri Lanka'),('IND','India'),('BGD','Bangladesh'),('THA','Thailand'))],
+ 'pop':[{'k':k,'name':n,'kind':'line','p':[[y,round(PO[c][y]/PO[c][1870],3)] for y in range(1870,2021,10)]} for k,c,n in(('WB','IND','India'),('BD','BGD','Bangladesh'),('CT','THA','Thailand'),('SL','LKA','Sri Lanka'),('JV','IDN','Indonesia'))]}
+# titles in The Economic Weekly and EPW: counts only, made by epw.py
+ek=rd('epw-issue-counts');ec=list(ek[0]);ET=ec[4:-6];EP=ec[-6:-1]
+EN=['Famine and food supply','Rice and farming','Fertilizer','Irrigation and water','Population and births','Health and deaths','Women and education','Income and poverty','Coal, oil and power','Forests and environment','Floods, storms and refugees','Elections and parties']
+D['wk']={'topics':EN,'issues':[[int(r['year']),r['issue'],r['date'],int(r['titles']),[int(r[a]) for a in ET]]+([1] if r['date_note'] else []) for r in ek]}
+ey=sorted({int(r['year']) for r in ek})
+def ea(c,per,w=2):
+    n={y:0 for y in ey};k=dict(n)
+    for r in ek: n[int(r['year'])]+=int(r['titles']);k[int(r['year'])]+=int(r[c])
+    return [[y,round(per*sum(k.get(z,0) for z in range(y-w,y+w+1))/sum(n.get(z,0) for z in range(y-w,y+w+1)),2)] for y in range(ey[0]+w,ey[-1]-w+1)]
+D['wktopic']=[{'k':'WB','kind':'line','p':ea(a,100)} for a in ET]
+D['wkplace']=[{'k':a,'kind':'line','p':ea(a,1000),'name':n} for a,n in zip(EP,('West Bengal','Bangladesh','Sri Lanka','Thailand','Indonesia'))]
+ew=rd('epw-decade-words');D['wkwords']=[[f'{d}s' if d!='1950' else '1949 to 1959',[[r['word'],int(r['titles_with_word'])] for r in ew if r['decade']==d]] for d in sorted({r['decade'] for r in ew})]
+D['wkreal']=[{'t':'Population and births','a':D['wktopic'][4],'n':'Births per 1,000 people','b':of('cbr',k='WB')[0],'y':[0,45]},{'t':'Fertilizer','a':D['wktopic'][2],'n':'Nitrogen, kg per hectare','b':D['slN'][0],'y':[0,130]},{'t':'Famine and food supply','a':D['wktopic'][0],'n':'Deaths per 1,000 people','b':of('cdr',k='WB')[0],'y':[0,25]}]
 json.dump(D,open('build/data2.json','w'),separators=(',',':'))
 for s in D['solarw']+D['solarshare']: print(s['k'],s.get('v',s.get('p'))[-3:])
