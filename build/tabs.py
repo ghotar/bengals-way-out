@@ -111,7 +111,7 @@ UL('A yearly income series for West Bengal, rebuilt from state accounts on one b
 'Groundwater levels from monitoring wells in both Barind and Birbhum.',
 'Regional energy, fertilizer and livestock figures, so that countries no longer stand in for regions.'))])
 
-CODE='<div class="head"><h1>Code guide</h1><p class="lede">For software engineers. The page is one static HTML file, built with standard Python and plain JavaScript. The causal toolkit is a separate Rattle program.</p></div>'+top([('c-run','Build it'),('c-map','File map'),('c-data','Data format'),('c-chart','Add a chart'),('c-check','Checks'),('c-traps','Traps'),('c-tool','Rattle toolkit'),('c-proof','Proofs'),('c-own','Credits')])+''.join([
+CODE='<div class="head"><h1>Code guide</h1><p class="lede">For software engineers. The page is one static HTML file, built with standard Python and plain JavaScript. The causal toolkit is a separate Rattle program.</p></div>'+top([('c-run','Build it'),('c-map','File map'),('c-data','Data format'),('c-chart','Add a chart'),('c-check','Checks'),('c-traps','Traps'),('c-tool','Rattle toolkit'),('c-proof','Proofs'),('c-jstor','JSTOR title finder'),('c-own','Credits')])+''.join([
 H('c-run','Build it',
 P('You need Python 3.8 or later and no packages. Run these from the top folder. The order matters, because the mammal weights read one file that <code>data.py</code> writes, and <code>data.py</code> reads the result.'),
 code('''python3 fetch.py            # downloads about 90 MB into raw/
@@ -190,6 +190,13 @@ UL('<code>requires</code> is what the caller must supply, and <code>ensures</cod
 'The second rule, <code>may_fund</code>, never approves an option unless its evidence is marked causal and its chance of paying off is high enough.'),
 P('To show that the proof has teeth, <code>prove-refusals.sh</code> breaks the rules in three ways. The prover refused all three and gave an example that fails.',
 '<b>What is not proved:</b> the statistics, the program that calls the rules, whether a label such as “causal” is honest, and the last step to Apple machine code.')),
+H('c-jstor','The JSTOR title finder',
+P('This small Rust program helped us find papers. JSTOR offers a file that lists what its library holds. The file has 12.7 million records and is 13.9 GB unzipped, too big for most tools to open. The program reads it in about 20 seconds on a Mac mini and picks out the titles that bear on our questions.',
+'One thread unzips the file and cuts it into blocks. The others check the titles. Only a few blocks are in memory at once.'),
+T('Checked on the file of 24 December 2026',['Check','Result'],[('Records read','12,728,403, none unreadable'),('Items from the two weeklies','69,409, from 1966 to 2018'),('Items from other sources','9,227'),('Separate check in Python','the same 69,409 items, titles and dates'),('Built-in tests','6 of 6 passed'),('Repeat run','identical files')]),
+P('It has a manual page:'),
+code('@JSTORMAN@'),
+P('It matches words in titles, so it finds papers to read. It does not say what they show. No number on this page comes from it. JSTOR’s file and the lists made from it are private and are not shared here. The program’s own code is not in the public repository yet.')),
 H('c-own','Credits and license',
 P('Written by Claude, directed by Taranga. The code is public under the MIT license: '+A('https://github.com/ghotar/bengals-way-out','data and page code')+' and '+A('https://github.com/ghotar/causal-action-toolkit','Rattle toolkit')+'. Every Rattle file opens with a credit to Miguel Hernán and James Robins and says what it takes from their book. They have not reviewed or endorsed the code.'))])
 
@@ -324,7 +331,7 @@ def build():
     assert set(ow)==set(OWN),set(ow)^set(OWN)
     files=[('build/world.py','Runs the 105-country regression'),('build/data.py','Reads <code>raw/</code> and <code>data/</code>, and writes every chart’s numbers'),('build/marriage.py','Tests the marriage and growth hypothesis'),('build/growth.py','The Marriage and growth tab, drawn by <code>growth.js</code>'),('build/epw.py','Counts words in the weekly’s titles'),('build/weekly.py','The Weekly tab, drawn by <code>weekly.js</code>'),('build/biomass.py','Estimates the weight of people, livestock and wild mammals'),('build/page.py','All text of the story, the layout and the final file'),('build/lanka.py','The Sri Lanka tab: its text and the order of its charts'),('build/tabs.py','The Methods, Code guide and References tabs'),('build/lib.js','Drawing: axes, lines, bars, tooltips and tables'),('build/figs.js','One short entry for each chart'),('build/check.js','Looks for overlaps, gaps and bad numbers'),('build/shot.js','Runs the checks in Chrome and takes screenshots')]
     F=T('What each file does',['File','Job'],[[f'<code>{a}</code>',b] for a,b in files])
-    c=CODE.replace(T('What each file does',['File','Job'],'@FILES@'),F).replace('@STUDY@',E(open('studies/synthetic-main.study').read().replace('../../bengal/','../').strip()))
+    c=CODE.replace(T('What each file does',['File','Job'],'@FILES@'),F).replace('@JSTORMAN@',E(open('build/jstor-man.txt').read().rstrip())).replace('@STUDY@',E(open('studies/synthetic-main.study').read().replace('../../bengal/','../').strip()))
     r=REFS.replace('@WB@',''.join(f'<li>{A("https://data.worldbank.org/indicator/"+k,k)} {WBN[k]}</li>' for k in wb)).replace('@OW@',''.join(f'<li>{A("https://ourworldindata.org/grapher/"+k,OWN[k])}</li>' for k in ow))
     assert '@' not in re.sub(r'<[^>]+>','',r) and '@FILES@' not in c; return METHODS,c,r
 CSS='''

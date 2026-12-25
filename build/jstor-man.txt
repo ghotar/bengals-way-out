@@ -1,0 +1,56 @@
+NAME
+     jstor-titles - pick titles out of JSTOR's metadata file
+
+SYNOPSIS
+     jstor-titles file folder
+
+DESCRIPTION
+     jstor-titles reads JSTOR's metadata file, one JSON record per line,
+     zipped with gzip or plain.  It writes four files into folder, which is
+     created if needed.
+
+     It picks every item in the Economic and Political Weekly or The Economic
+     Weekly.  From all other sources it picks items whose title names one of
+     our places and one of our subjects, or one of our ideas, such as Malthus.
+
+     It reads titles and other catalog details, never articles.  It does not
+     use the internet.  There are no options.
+
+FILES
+     Files with these names in folder are replaced without asking.
+
+     jstor-epw-all.csv
+             Every item from the two weeklies.
+
+     jstor-epw-ids.txt
+             IDs of those on our questions.
+
+     jstor-other-journals.csv
+             Items from other sources on our questions.
+
+     jstor-other-ids.txt
+             IDs of those items.
+
+EXIT STATUS
+     0       All four files were written.
+
+     1       The input could not be read, or was cut off, or the results could
+             not be written.
+
+     2       The wrong number of arguments was given.
+
+EXAMPLES
+           jstor-titles jstor_metadata_2026-12-24.jsonl.gz results
+
+CAVEATS
+     It matches words in titles, almost all in English.  Some picks are off
+     the subject, and articles with vague titles are missed.
+
+     The metadata file and the results fall under JSTOR's terms.  Keep them
+     private.
+
+SEE ALSO
+     gzip(1)
+
+     README.md, beside the source code, has the word lists, the tests and the
+     limits.
