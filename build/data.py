@@ -175,6 +175,7 @@ for f in gj['features']:
             if not o or abs(z[0]-o[-1][0])+abs(z[1]-o[-1][1])>=.25:o.append(z)
         if len(o)>3:M.append([n,o])
 D['map']=M
+L=land['LKA'][-1][1]*100;gg,cc,uu=map(dict,(g['LKA'],cr['LKA'],u['LKA']));D['land']['SL']=[(y,round(100*cc[y]/L,1),round(100*gg.get(y,0)/L,1),round(100*uu.get(y,0)/L,1)) for y in sorted(cc) if y>=1900]
 s=json.dumps(D,separators=(',',':'));open('build/data.json','w').write(s);print(len(s),{k:len(json.dumps(v)) for k,v in D.items() if len(json.dumps(v))>7000})
 def at(n,ys):
     for s in [z for z in D[n] if z.get('p') or z.get('v')]:
@@ -189,5 +190,50 @@ pp=ow('population');sg=ow('installed-solar-pv-capacity')
 D['solarshare']=ows('share-electricity-solar',nd=2,y0=2005)
 D['solarw']=[S(k,[(y,1e9*v/dict(pp[i])[min(y,2023)]) for y,v in sg[i] if y>=2005],'line',1,cname[k]) for k,i in NAT.items()]
 D['bio']=json.load(open('build/biomass.json'));D['world']=json.load(open('build/world.json'))
+# Sri Lanka tab: the same measures for Sri Lanka, with West Bengal where it has a figure and India where it does not
+def wl(code): return [(int(x['date']),x['value']) for x in json.load(open(R+f'lka/wb-{code}.json'))[1] if x['countryiso3code']=='LKA' and x['value'] is not None]
+def sl(p,nd=1,kind='line',name=None): return S('SL',p,kind,nd,name)
+def rd(f): return list(csv.DictReader(open(f'data/{f}.csv')))
+def of(n,**w): return [z for z in D[n] if all(z.get(a)==b for a,b in w.items())]
+lp=dict(pop['LKA'])
+q=dict(wl('NY.GDP.PCAP.PP.KD'));m_=dict(mad['LKA']);sli={y:(q[y] if y in q else q[1990]*m_[y]/m_[1990]) for y in range(1950,2026)}
+D['slinc']=[S('WB',inc['WB'].items(),'line',0),sl(sli.items(),0)]
+D['sllife']=of('life',k='WB')+[sl(wl('SP.DYN.LE00.IN'))];D['slu5']=of('u5',k='WB')+[sl(wl('SH.DYN.MORT'))]
+D['sllit']=of('literacy',k='WB')+[sl([(1946,43.8),(1953,53.6),(1963,63.2),(1971,70.9),(1981,83.2)]+[a for a in wl('SE.ADT.LITR.FE.ZS') if a[0]>=2001],kind='linepts')]
+g_=lambda v,a,b:round(100*math.log(v[b]/v[a])/(b-a),2)
+wp={int(x['year']):float(x['value']) for x in dp if x['place']=='West Bengal' and x['measure']=='people per km2: population model'}
+D['slgrow']=[[k,f'{a}-{b}',g_(P_,a,b),g_(I_,a,b)] for k,P_,I_ in(('WB',wp,inc['WB']),('SL',{**lp,**dict(wl('SP.POP.TOTL'))},sli)) for a,b in((1950,1970),(1970,1990),(1990,2018),(2018,2025))]
+stf={int(a):float(b) for a,b in tf['LKA']}
+D['sltfr']=[[z for z in D['tfrpath'] if z['k']=='WB'][0],{'k':'SL','t':[(y,round(sli[y]),round(stf[y],2)) for y in sorted(stf) if y in sli]}]
+D['slvital']={'WB':[of('cbr',k='WB')[0],of('cdr',k='WB')[0]],'SL':[sl(wl('SP.DYN.CBRT.IN')),sl(wl('SP.DYN.CDRT.IN'))]}
+def fl(f,el,item): return [(int(x['Year']),float(x['Value'])) for x in csv.DictReader(open(R+f'fao/lka/{f}')) if x['Element']==el and x['Item']==item and x['Value']!='' and x.get('Source','FAO TIER 1')=='FAO TIER 1' and int(x['Year'])<=2024]
+cl=dict(fl('Inputs_LandUse.csv','Area','Cropland'));D['sldens']=of('density',k='WB')+[sl([(y,lp[y]/(v*10)) for y,v in cl.items() if y in lp],0)]
+def two_(n,p,nd=1): return of(n,k='WB')+[sl(p,nd)]
+D['slepath']=[z for z in D['epath'] if z['k']=='WB']+[{'k':'SL','name':'Sri Lanka','t':[(y,round(v),round(m_[y])) for y,v in foss['LKA'] if y in m_]}]
+D['slmix']={'WB':mix['WB'],'SL':{c:enc(ow('per-capita-energy-stacked',c+'_per_capita_kwh')['LKA'],0) for c in('coal','oil','gas')}}
+npk={}
+for n,f in dict(N='nitrogen-fertilizer-application-per-hectare-of-cropland',P='phosphate-application-per-hectare-of-cropland',K='potash-fertilizer-application-per-hectare-of-cropland').items():
+    npk[n]=dict(ow(f)['LKA']);D['sl'+n]=two_(n,npk[n].items())
+D['slfert']=of('fert',k='WB')+[sl([(y,sum(npk[n][y] for n in 'NPK')) for y in sorted(npk['N'])],0)]
+D['slnsur']=two_('nsur',fl(nb,'Cropland nitrogen per unit area','Nutrient balance'))
+a_,b_=(dict(fl(nb,'Cropland nitrogen per unit area',i)) for i in('Mineral fertilizers','Input'));D['slnshare']=two_('nshare',[(y,100*a_[y]/b_[y]) for y in a_])
+D['slirr']=two_('irr',fl('Inputs_LandUse.csv','Share in Cropland','Land area equipped for irrigation'))
+ce=dict(fl('Emissions_crops.csv','Rice cultivation (Emissions CH4)','Rice'));wc=of('ch4',k='WB')[0];D['slch4']=[S('WB',[(wc['y0']+i,100*v/wc['v'][0]) for i,v in enumerate(wc['v'])],'line',0,'India'),sl([(y,100*v/ce[1961]) for y,v in ce.items()],0)]
+for n,c in dict(invest='NE.GDI.TOTL.ZS',exports='NE.EXP.GNFS.ZS',manuf='NV.IND.MANF.ZS',farmjobs='SL.AGR.EMPL.ZS',ans='NY.ADJ.SVNG.GN.ZS',pm='EN.ATM.PM25.MC.M3').items(): D['sl'+n]=two_(n,wl(c))
+D['slcum']=[z for z in D['cum'] if z[0]=='WB']+[['SL',round(cum['LKA'][-1][1]/lp[2023])]]
+D['slsolw']=two_('solarw',[(y,1e9*v/lp[min(y,2023)]) for y,v in sg['LKA'] if y>=2005]);D['slsols']=two_('solarshare',[a for a in ow('share-electricity-solar')['LKA'] if a[0]>=2005],2)
+D['slforest']=[z for z in D['forest'] if z['k']=='WB']+[sl(wl('AG.LND.FRST.ZS'))]
+vd=ow('electoral-democracy-index','electdem_vdem__estimate_best');D['slvote']=[S(k,[a for a in vd[i] if a[0]>=1947],'line',2,n) for k,i,n in(('WB','IND','India'),('SL','LKA','Sri Lanka'))]
+# rice
+se=rd('sri-lanka-paddy-seasons');D['slseason']=[S('SL',[(x['harvest_year'],float(x['yield_kg_per_net_ha'])/1000) for x in se if x['season']==s],k,2,n) for s,k,n in(('Maha','linepts','Maha, main season'),('Yala','linepts2','Yala, second season'))]
+im={int(x['year']):float(x['import_t']) for x in rd('sri-lanka-rice-imports')};D['slimp']=[sl([(y,v/1000) for y,v in im.items()],0,name='Rice imports')]
+ry=ow('rice-yields');rp=dict(ow('rice-production')['LKA'])
+D['slyield']=[S('WB',[(x['crop_year_end'],x['paddy_t_per_ha']) for x in rd('west-bengal-rice-yield') if int(x['crop_year_end'])<1980],'linepts',2),S('WB',[(x['crop_year_end'],x['paddy_t_per_ha']) for x in rd('west-bengal-rice-yield') if int(x['crop_year_end'])>1980],'linepts',2),sl(ry['LKA'],2)]
+rv=rd('rice-varieties');pc=lambda pl,f:[(x['crop_year_start'],f(x)) for x in rv if x['place']==pl]
+D['sladopt']=[S('SL',[(a,b) for a,b in pc('Sri Lanka',lambda x:x['new_varieties_pct']) if int(a)<1990],'line',1,'Sri Lanka, new short varieties'),S('SL',[(a,float(x['new_varieties_pct'])+float(x['older_improved_pct'])) for x in rv if x['place']=='Sri Lanka' and x['older_improved_pct'] for a in[x['crop_year_start']]],'proj',1,'Sri Lanka, all improved varieties'),S('WB',pc('West Bengal',lambda x:x['new_varieties_pct']),'linepts',1,'West Bengal, new varieties')]
+D['slrice']=[S('WB',[(x['year'],x['value']) for x in dp if x['place']=='West Bengal' and x['measure']=='rice per person, kg a year' and int(x['year'])<2000],'line',0),S('WB',[(x['year'],x['value']) for x in dp if x['place']=='West Bengal' and x['measure']=='rice per person, kg a year' and int(x['year'])>2000],'line',0),sl([(y,1000*v*2/3/lp[min(y,2023)]) for y,v in rp.items()],0,name='Sri Lanka, grown at home'),S('SL',[(y,1000*(rp[y]*2/3+im[y])/lp[min(y,2023)]) for y in rp if y in im],'proj',0,'Sri Lanka, with imports')]
+for n in('slinc','sllife','slu5','sllit','slfert','slN','slK','slepath','slnsur','slnshare','slirr','slans','slpm','slinvest','slexports','slmanuf','slfarmjobs','slsolw','slsols','slforest','slvote','sldens','slch4','slyield','slrice','slimp','slseason'):
+    if n!='slepath': at(n,(1950,1960,1961,1965,1970,1975,1980,1985,1990,2000,2010,2015,2017,2018,2019,2020,2021,2022,2023,2024))
+print(D['slgrow'],D['slcum'],D['land']['SL'][0],D['land']['SL'][-1],D['slepath'][1]['t'][0],D['slepath'][1]['t'][-1])
 json.dump(D,open('build/data2.json','w'),separators=(',',':'))
 for s in D['solarw']+D['solarshare']: print(s['k'],s.get('v',s.get('p'))[-3:])

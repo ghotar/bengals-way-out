@@ -57,3 +57,33 @@ L('vote',{s:D.vote,y:[0,40]});L('literacy',{s:D.literacy,y:[0,100],fmt:F.pc});
 L('incproj',{s:D.incproj,y:[1500,65000],log:1,fmt:F.usdk,tf:F.usd,vl:[[2025,'projected']],h:320});
 L('densproj',{s:D.densproj,y:[250,3500],log:1,vl:[[2025,'projected']]});
 FIG.sea50={d:c=>rows(c,{x:[0,85],rows:D.sea50.map(r=>({k:{Thailand:'CT','West Bengal':'WB',Bangladesh:'BD'}[r[0]],n:r[1],v:r[3],lo:r[2],hi:r[4],v2:r[5],t:Math.round(r[3])+' cm',tip:[['With land movement',r[3]+' cm'],['Range',r[2]+' to '+r[4]+' cm'],['Sea alone',r[5]+' cm']]})),lw:180,pr:64}),t:()=>[['Region','Gauge','Low','Middle','High','Sea alone'],...D.sea50]};
+
+// Sri Lanka tab
+const LK=['WB','SL'],LN={WB:'India (stands in for West Bengal)',SL:'Sri Lanka'},ban=[[2021,2022,'']];
+L('slseason',{s:D.slseason,y:[0,5.5],x:[2014.6,2025.4],xt:[2015,2017,2019,2021,2023,2025],fmt:F.m1,tf:F.n2,labw:170,bands:ban});
+L('slfert',{s:D.slfert.map((s,i)=>s.k==='WB'?{...s,p:(s.p||pts(s)).filter(a=>a[0]>=1980)}:s).map(s=>s.p?{...s,v:undefined}:s),y:[0,350]});
+L('slimp',{s:D.slimp,y:[0,850],lab:false});
+{const R=[['Survey of farms in 11 districts',53.4],['Official national figure, main season',37.2],['Farms in Polonnaruwa district',24.5],['Model of the ban alone, national',7.9]];FIG.slloss={d:c=>rows(c,{x:[0,60],bar:true,fmt:F.pc,rows:R.map((r,i)=>({k:'SL',n:r[0],v:r[1],t:Math.round(r[1])+'%',soft:i===3})),lw:270}),t:()=>[['Source','Fall in yield, %'],...R]}}
+L('sladopt',{s:D.sladopt,y:[0,100],x:[1964,2010],fmt:F.pc,lab:false});
+L('slyield',{s:D.slyield,y:[0,5.5],fmt:F.m1,tf:F.n2});
+FIG.slvar={d:c=>rows(c,{x:[0,4],bar:true,fmt:F.m1,vf:F.n2,rows:[['New varieties',3.47],['Other rice',1.35]].map((r,i)=>({k:'WB',n:r[0],v:r[1],soft:!!i})),lw:110}),t:()=>[['Rice in West Bengal, 1973–74','Tonnes per hectare'],['New varieties',3.47],['Other rice',1.35]]};
+L('slrice',{s:D.slrice,y:[0,185],lab:false});
+L('sllife',{s:D.sllife,y:[40,80],tf:F.n1});L('slu5',{s:D.slu5,y:[0,250]});L('sllit',{s:D.sllit,y:[0,100],fmt:F.pc});
+FIG.sltfr={d:c=>path(c,{paths:D.sltfr,x:[1200,18000],logx:1,y:[1,7.2],xfmt:F.usdk,fmt:F.m1,tf:F.n2,xl:'Income per person, 2021 dollars ',xn:'Income',yn:'Children per woman',h:320,l:30,dy:{WB:20},dy0:{WB:26,SL:-10}}),t:()=>[['Year',...D.sltfr.flatMap(p=>[NAME[p.k]+' income',NAME[p.k]+' children'])],...[1950,1960,1970,1980,1990,2000,2010,2020].map(y=>[y,...D.sltfr.flatMap(p=>{const a=p.t.find(z=>z[0]===y);return a?[F.n0(a[1]),a[2]]:['','']})])]};
+FIG.slvital={d:c=>multi(c,LK.map(k=>q=>line(q,{title:LN[k],s:D.slvital[k].map((s,i)=>({...s,k:i?'NE':k,name:i?'Deaths':'Births'})),y:[0,46],h:210,lab:false,tf:F.n1})),300),t:()=>tLine(LK.flatMap(k=>D.slvital[k].map((s,i)=>({...s,name:(k==='SL'?'Sri Lanka':'India')+(i?', deaths':', births')}))))};
+L('sldens',{s:D.sldens,y:[400,2200],log:1,h:300});
+L('slinc',{s:D.slinc,y:[1000,20000],log:1,fmt:F.usdk,tf:F.usd,h:360,l:42});
+FIG.slgrow={d:c=>multi(c,LK.map(k=>q=>{const g=D.slgrow.filter(r=>r[0]===k);bars(q,{title:NAME[k],cats:g.map(r=>'’'+r[1].slice(2,4)+'–’'+r[1].slice(7)),sets:[{n:'People, % a year',c:css('mute'),v:g.map(r=>r[2])},{n:'Income per person, % a year',c:col(k),v:g.map(r=>r[3])}],y:[-.8,5.4],h:240,l:28,tf:F.n2})}),300),t:()=>[['Place','Period','People, % a year','Income per person, % a year'],...D.slgrow.map(r=>[NAME[r[0]],...r.slice(1)])]};
+FIG.slstruct={d:c=>multi(c,[['slinvest','Investment, % of GDP',45],['slexports','Exports, % of GDP',45],['slmanuf','Manufacturing, % of GDP',35],['slfarmjobs','Workers in farming, %',75]].map(a=>q=>line(q,{title:a[1],s:D[a[0]],y:[0,a[2]],h:220,lab:false,tf:F.pc})),380),t:()=>tLine([['slinvest','investment'],['slexports','exports'],['slmanuf','manufacturing'],['slfarmjobs','farm workers']].flatMap(a=>D[a[0]].map(s=>({...s,name:nm(s)+', '+a[1]}))))};
+FIG.slepath={d:c=>path(c,{paths:D.slepath,x:[700,8000],logx:1,y:[800,16000],log:1,fmt:F.usdk,tf:F.usd,xfmt:F.n0,xl:'Fossil energy per person, kWh a year',xn:'Fossil energy, kWh',yn:'Income per person',h:380,l:42,dy:{SL:-12},dy0:{WB:22}}),t:()=>[['Country','Year','Fossil energy per person, kWh','Income per person, $'],...D.slepath.flatMap(p=>p.t.filter((a,i)=>a[0]%10===0||i===0||i===p.t.length-1).map(a=>[p.name,a[0],F.n0(a[1]),F.n0(a[2])]))]};
+{const Q=k=>['coal','oil','gas'].map(f=>new Map(D.slmix[k][f]?pts(D.slmix[k][f]):[]));
+FIG.slmix={d:c=>multi(c,LK.map(k=>q=>{const P=Q(k),ys=[...P[1].keys()].sort((a,b)=>a-b);stack(q,{title:LN[k],years:ys,layers:[['Coal','ink'],['Oil','s1'],['Gas','s2']].map((f,i)=>({n:f[0],c:css(f[1]),v:ys.map(y=>P[i].get(y)||0)})),y:[0,7500],h:230,fmt:v=>v/1000+'k'})}),300),t:()=>[['Country','Year','Coal','Oil','Gas'],...LK.flatMap(k=>{const P=Q(k);return[1965,1975,1985,1995,2005,2015,2025].map(y=>[LN[k],y,...P.map(p=>p.has(y)?F.n0(p.get(y)):'')])})]}}
+FIG.slnpk={d:c=>multi(c,[['slN','Nitrogen (N)'],['slP','Phosphate (P₂O₅)'],['slK','Potash (K₂O)']].map(a=>q=>line(q,{title:a[1],s:D[a[0]],y:[0,140],h:240,lab:false,tf:F.n1})),260),t:()=>tLine(['N','P','K'].flatMap(n=>D['sl'+n].map(s=>({...s,name:nm(s)+' '+n}))))};
+L('slnshare',{s:D.slnshare,y:[0,85],fmt:F.pc});
+FIG.slcum={d:c=>rows(c,{x:[0,60],bar:true,rows:D.slcum.map(r=>({k:r[0],n:r[0]==='SL'?'Sri Lanka':'India',v:r[1],t:r[1]+' t'})),lw:90}),t:()=>[['Country','Tonnes of CO₂ per person alive in 2023'],...D.slcum.map(r=>[r[0]==='SL'?'Sri Lanka':'India',r[1]])]};
+L('slnsur',{s:D.slnsur,y:[-10,135],h:300});L('slirr',{s:D.slirr,y:[0,55],fmt:F.pc});L('slforest',{s:D.slforest,y:[0,45],fmt:F.pc,lab:false});
+L('slcrop',{s:LK.map(k=>({k,name:k==='SL'?'Sri Lanka':'India',kind:'line',p:D.land[k].map(r=>[r[0],r[1]])})),y:[0,65],fmt:F.pc});
+L('slbio',{s:[...LK.map(k=>({k,name:k==='SL'?'Sri Lanka':'India',kind:'line',y0:1961,v:D.bio[k].map(r=>r.s)})),{k:'WB',name:'West Bengal itself',kind:'pts',p:D.bio.WBstate.map(r=>[r.y,r.s])}],y:[0,85],fmt:F.pc});
+FIG.slland={d:c=>multi(c,LK.map(k=>q=>stack(q,{title:LN[k],years:D.land[k].map(r=>r[0]),layers:LY(k),y:[0,100],fmt:F.pc,tf:F.pc,h:220})),300),t:()=>[['Country','Year','Cropland %','Grazing %','Built-up %','Everything else %'],...LK.flatMap(k=>D.land[k].filter(r=>r[0]%25===0).map(r=>[LN[k],...r,(100-r[1]-r[2]-r[3]).toFixed(1)]))]};
+L('slch4',{s:D.slch4,y:[0,260]});L('slpm',{s:D.slpm,y:[0,65],ref:[[5,'WHO guideline: 5']]});L('slsolar',{s:D.slsolw,y:[0,120],tf:F.n1});L('slans',{s:D.slans,y:[0,36],fmt:F.pc});
+L('slvote',{s:D.slvote,y:[0,1],fmt:F.m1,tf:F.n2,h:300});

@@ -1,6 +1,6 @@
 {
 const D=JSON.parse(document.getElementById('data').textContent);
-const NAME={WB:'West Bengal',BD:'Bangladesh',JV:'Java',CT:'Central Thailand',NE:'Northeast Thailand'};
+const NAME={WB:'West Bengal',BD:'Bangladesh',JV:'Java',CT:'Central Thailand',NE:'Northeast Thailand',SL:'Sri Lanka'};
 const NS='http://www.w3.org/2000/svg';
 const css=v=>`var(--${v})`;const col=k=>css('c'+k);
 const pts=s=>s.p||s.v.map((v,i)=>[s.y0+i,v]);

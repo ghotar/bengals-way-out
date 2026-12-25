@@ -1,6 +1,6 @@
 """Download the source files into raw/. Standard library only. About 90 MB."""
 import concurrent.futures as cf, csv, io, os, urllib.request, urllib.parse, zipfile
-os.makedirs('raw/owid', exist_ok=True); os.makedirs('raw/fao', exist_ok=True); os.makedirs('raw/ne', exist_ok=True)
+os.makedirs('raw/owid', exist_ok=True); os.makedirs('raw/fao/lka', exist_ok=True); os.makedirs('raw/lka', exist_ok=True); os.makedirs('raw/ne', exist_ok=True)
 def get(url, to, headers={}):
     if os.path.exists(to): return to + ' (kept)'
     q = urllib.request.Request(url, headers={'User-Agent': 'research-data-fetch/1.0', **headers})
@@ -11,9 +11,11 @@ J = []
 WB = 'https://api.worldbank.org/v2/country'
 for i in 'NY.GDP.PCAP.PP.KD NY.GDP.PCAP.PP.CD SP.POP.TOTL SP.POP.0014.TO.ZS SP.DYN.CDRT.IN SP.DYN.CBRT.IN NE.EXP.GNFS.ZS NE.GDI.TOTL.ZS SL.AGR.EMPL.ZS NV.IND.MANF.ZS NY.ADJ.SVNG.GN.ZS EN.ATM.PM25.MC.M3'.split():
     J.append((f'{WB}/IND;BGD;THA;IDN/indicator/{i}?format=json&per_page=2000', f'raw/wb-{i}.json'))
+for i in 'NY.GDP.PCAP.PP.KD SP.POP.TOTL SP.POP.0014.TO.ZS SP.DYN.CDRT.IN SP.DYN.CBRT.IN NE.EXP.GNFS.ZS NE.GDI.TOTL.ZS SL.AGR.EMPL.ZS NV.IND.MANF.ZS NY.ADJ.SVNG.GN.ZS EN.ATM.PM25.MC.M3 SP.DYN.LE00.IN SH.DYN.MORT SE.ADT.LITR.FE.ZS AG.LND.FRST.ZS'.split():
+    J.append((f'{WB}/LKA/indicator/{i}?format=json&per_page=2000', f'raw/lka/wb-{i}.json'))
 J.append((WB + '?format=json&per_page=400', 'raw/wb-country.json'))
 OW = 'https://ourworldindata.org/grapher/{}.csv?csvType=full&useColumnShortNames=true'
-for s in 'children-per-woman-un cumulative-co-emissions fossil-fuels-per-capita gdp-per-capita-maddison-project-database installed-solar-pv-capacity land-area-km land-use-over-the-long-term nitrogen-fertilizer-application-per-hectare-of-cropland per-capita-energy-stacked phosphate-application-per-hectare-of-cropland population potash-fertilizer-application-per-hectare-of-cropland rice-yields share-electricity-solar'.split():
+for s in 'children-per-woman-un cumulative-co-emissions electoral-democracy-index fossil-fuels-per-capita gdp-per-capita-maddison-project-database installed-solar-pv-capacity land-area-km land-use-over-the-long-term nitrogen-fertilizer-application-per-hectare-of-cropland per-capita-energy-stacked phosphate-application-per-hectare-of-cropland population potash-fertilizer-application-per-hectare-of-cropland rice-production rice-yields share-electricity-solar'.split():
     J.append((OW.format(s), f'raw/owid/{s}.csv'))
 J += [(OW.format('mean-body-mass-index-bmi-in-adult-males'), 'raw/obesity.csv'), (OW.format('mean-body-mass-index-bmi-in-adult-women'), 'raw/bmif.csv')]
 for n in (1, 2): J.append((f'https://zenodo.org/api/records/18429133/files/tabulated_adm{n}_gdp_perCapita.csv/content', f'raw/tabulated_adm{n}_gdp_perCapita.csv'))
@@ -27,15 +29,16 @@ with cf.ThreadPoolExecutor(8) as ex:
         try: print(f.result())
         except Exception as e: bad += 1; print('FAILED', fs[f][1], e)
 if bad: raise SystemExit(f'{bad} files failed. Run this again to retry them.')
-# keep the four countries from the FAO files
+# keep the four countries from the FAO files, and Sri Lanka in files of its own
 for n in FAO:
     z = zipfile.ZipFile(f'raw/fao/{n}.zip'); m = [i for i in z.namelist() if 'Normalized' in i][0]
     live = n.startswith('Production')
-    with open('raw/fao/stocks.csv' if live else f'raw/fao/{n}.csv', 'w', newline='') as f:
-        w = csv.writer(f, quoting=csv.QUOTE_ALL if live else csv.QUOTE_MINIMAL)
+    with open('raw/fao/stocks.csv' if live else f'raw/fao/{n}.csv', 'w', newline='') as f, open(f'raw/fao/lka/{n}.csv', 'w', newline='') as g:
+        w = csv.writer(f, quoting=csv.QUOTE_ALL if live else csv.QUOTE_MINIMAL); s = csv.writer(g)
         for i, x in enumerate(csv.reader(io.TextIOWrapper(z.open(m), encoding='latin-1'))):
             if i == 0:
-                a, e = x.index('Area'), x.index('Element')
+                a, e = x.index('Area'), x.index('Element'); s.writerow(x)
                 if not live: w.writerow(x)
             elif x[a] in ('India', 'Bangladesh', 'Thailand', 'Indonesia') and (not live or x[e] == 'Stocks'): w.writerow(x)
+            elif x[a] == 'Sri Lanka' and (not live or x[e] == 'Stocks'): s.writerow(x)
 print('done')

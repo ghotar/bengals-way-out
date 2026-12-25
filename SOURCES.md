@@ -9,6 +9,10 @@ The license of this folder covers our code and our own work. The underlying figu
 | FAOSTAT | Fertilizer, land, livestock, methane, irrigation | CC BY 4.0, unless a dataset says otherwise |
 | World Bank Open Data | Income, births, trade, air, savings | See the World Bank terms of use for datasets |
 | Our World in Data | Energy, land use, solar, body mass, population | Its own work is CC BY. The original sources keep their terms: Energy Institute, U.S. EIA, HYDE, IRENA, Ember, Global Carbon Project, NCD-RisC, UN |
+| Department of Census and Statistics, Sri Lanka | Rice harvests by season, 2015 to 2025 (`data/sri-lanka-paddy-seasons.csv`) | Official statistics. Cite the department |
+| FAO trade data | Sri Lanka's rice imports (`data/sri-lanka-rice-imports.csv`) | CC BY 4.0, unless a dataset says otherwise |
+| Herdt and Capule 1983; Dalrymple 1986; World Bank 1976; Visva-Bharati study 176; Sri Lanka Department of Agriculture | New rice varieties and West Bengal's yields (`data/rice-varieties.csv`, `data/west-bengal-rice-yield.csv`) | Cite the reports |
+| V-Dem, through Our World in Data | Democracy index on the Sri Lanka tab | Cite V-Dem |
 | Natural Earth | Map outline | Public domain |
 | UN World Urbanization Prospects | City sizes | See the UN terms |
 | PSMSL; Becker and others 2020; Jaroenongard 2021 | Sea level | Cite the papers and PSMSL |
