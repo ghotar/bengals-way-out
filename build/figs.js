@@ -71,6 +71,7 @@ L('slrice',{s:D.slrice,y:[0,185],lab:false});
 L('sllife',{s:D.sllife,y:[40,80],tf:F.n1});L('slu5',{s:D.slu5,y:[0,250]});L('sllit',{s:D.sllit,y:[0,100],fmt:F.pc});
 FIG.sltfr={d:c=>path(c,{paths:D.sltfr,x:[1200,18000],logx:1,y:[1,7.2],xfmt:F.usdk,fmt:F.m1,tf:F.n2,xl:'Income per person, 2021 dollars ',xn:'Income',yn:'Children per woman',h:320,l:30,dy:{WB:20},dy0:{WB:26,SL:-10}}),t:()=>[['Year',...D.sltfr.flatMap(p=>[NAME[p.k]+' income',NAME[p.k]+' children'])],...[1950,1960,1970,1980,1990,2000,2010,2020].map(y=>[y,...D.sltfr.flatMap(p=>{const a=p.t.find(z=>z[0]===y);return a?[F.n0(a[1]),a[2]]:['','']})])]};
 FIG.slvital={d:c=>multi(c,LK.map(k=>q=>line(q,{title:LN[k],s:D.slvital[k].map((s,i)=>({...s,k:i?'NE':k,name:i?'Deaths':'Births'})),y:[0,46],h:210,lab:false,tf:F.n1})),300),t:()=>tLine(LK.flatMap(k=>D.slvital[k].map((s,i)=>({...s,name:(k==='SL'?'Sri Lanka':'India')+(i?', deaths':', births')}))))};
+L('slfore',{s:D.slfore,x:[1950,1970],y:[0,15],h:280,labw:170,tf:F.n1});
 L('sldens',{s:D.sldens,y:[400,2200],log:1,h:300});
 L('slinc',{s:D.slinc,y:[1000,20000],log:1,fmt:F.usdk,tf:F.usd,h:360,l:42});
 FIG.slgrow={d:c=>multi(c,LK.map(k=>q=>{const g=D.slgrow.filter(r=>r[0]===k);bars(q,{title:NAME[k],cats:g.map(r=>'’'+r[1].slice(2,4)+'–’'+r[1].slice(7)),sets:[{n:'People, % a year',c:css('mute'),v:g.map(r=>r[2])},{n:'Income per person, % a year',c:col(k),v:g.map(r=>r[3])}],y:[-.8,5.4],h:240,l:28,tf:F.n2})}),300),t:()=>[['Place','Period','People, % a year','Income per person, % a year'],...D.slgrow.map(r=>[NAME[r[0]],...r.slice(1)])]};

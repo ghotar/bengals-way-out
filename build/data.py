@@ -205,6 +205,7 @@ wp={int(x['year']):float(x['value']) for x in dp if x['place']=='West Bengal' an
 D['slgrow']=[[k,f'{a}-{b}',g_(P_,a,b),g_(I_,a,b)] for k,P_,I_ in(('WB',wp,inc['WB']),('SL',{**lp,**dict(wl('SP.POP.TOTL'))},sli)) for a,b in((1950,1970),(1970,1990),(1990,2018),(2018,2025))]
 stf={int(a):float(b) for a,b in tf['LKA']}
 D['sltfr']=[[z for z in D['tfrpath'] if z['k']=='WB'][0],{'k':'SL','t':[(y,round(sli[y]),round(stf[y],2)) for y in sorted(stf) if y in sli]}]
+D['slfore']=[sl([(y,lp[y]/1e6) for y in range(1950,1971)],2,name='What happened'),S('NE',[(1951,7.5),(1960,10),(1970,14)],'proj',1,'Forecast printed in 1952')]
 D['slvital']={'WB':[of('cbr',k='WB')[0],of('cdr',k='WB')[0]],'SL':[sl(wl('SP.DYN.CBRT.IN')),sl(wl('SP.DYN.CDRT.IN'))]}
 def fl(f,el,item): return [(int(x['Year']),float(x['Value'])) for x in csv.DictReader(open(R+f'fao/lka/{f}')) if x['Element']==el and x['Item']==item and x['Value']!='' and x.get('Source','FAO TIER 1')=='FAO TIER 1' and int(x['Year'])<=2024]
 cl=dict(fl('Inputs_LandUse.csv','Area','Cropland'));D['sldens']=of('density',k='WB')+[sl([(y,lp[y]/(v*10)) for y,v in cl.items() if y in lp],0)]
