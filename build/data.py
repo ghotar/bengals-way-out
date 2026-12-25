@@ -286,5 +286,6 @@ D['wktopic']=[{'k':'WB','kind':'line','p':ea(a,100)} for a in ET]
 D['wkplace']=[{'k':a,'kind':'line','p':ea(a,1000),'name':n} for a,n in zip(EP,('West Bengal','Bangladesh','Sri Lanka','Thailand','Indonesia'))]
 ew=rd('epw-decade-words');D['wkwords']=[[f'{d}s' if d!='1950' else '1949 to 1959',[[r['word'],int(r['titles_with_word'])] for r in ew if r['decade']==d]] for d in sorted({r['decade'] for r in ew})]
 D['wkreal']=[{'t':'Population and births','a':D['wktopic'][4],'n':'Births per 1,000 people','b':of('cbr',k='WB')[0],'y':[0,45]},{'t':'Fertilizer','a':D['wktopic'][2],'n':'Nitrogen, kg per hectare','b':D['slN'][0],'y':[0,130]},{'t':'Famine and food supply','a':D['wktopic'][0],'n':'Deaths per 1,000 people','b':of('cdr',k='WB')[0],'y':[0,25]}]
+D['sun']=json.load(open('data/sri-lanka-sun-wind.json'))
 json.dump(D,open('build/data2.json','w'),separators=(',',':'))
 for s in D['solarw']+D['solarshare']: print(s['k'],s.get('v',s.get('p'))[-3:])

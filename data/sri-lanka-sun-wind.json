@@ -1,0 +1,742 @@
+{
+ "results": [
+  {
+   "name": "power stations",
+   "wind": 0.3,
+   "pv": 11.1,
+   "battery": 21,
+   "total": 11.82,
+   "cost": {
+    "solar": 6.0,
+    "wind": 0.0,
+    "battery": 2.52,
+    "grid": 3.2,
+    "backup": 0.1
+   },
+   "need": 24.0,
+   "met": 0.951,
+   "backup_twh": 1.18,
+   "peak_gap": 2.16,
+   "spill": 0.04
+  },
+  {
+   "name": "power stations",
+   "wind": 1.3,
+   "pv": 9.1,
+   "battery": 18,
+   "total": 10.86,
+   "cost": {
+    "solar": 4.5,
+    "wind": 1.3,
+    "battery": 2.16,
+    "grid": 2.8,
+    "backup": 0.1
+   },
+   "need": 24.0,
+   "met": 0.95,
+   "backup_twh": 1.2,
+   "peak_gap": 2.16,
+   "spill": 0.054
+  },
+  {
+   "name": "power stations",
+   "wind": 2.3,
+   "pv": 8.1,
+   "battery": 11,
+   "total": 10.57,
+   "cost": {
+    "solar": 3.75,
+    "wind": 2.6,
+    "battery": 1.32,
+    "grid": 2.8,
+    "backup": 0.1
+   },
+   "need": 24.0,
+   "met": 0.951,
+   "backup_twh": 1.17,
+   "peak_gap": 2.16,
+   "spill": 0.13
+  },
+  {
+   "name": "power stations",
+   "wind": 3.3,
+   "pv": 7.1,
+   "battery": 9,
+   "total": 10.88,
+   "cost": {
+    "solar": 3.0,
+    "wind": 3.9,
+    "battery": 1.08,
+    "grid": 2.8,
+    "backup": 0.1
+   },
+   "need": 24.0,
+   "met": 0.953,
+   "backup_twh": 1.13,
+   "peak_gap": 2.16,
+   "spill": 0.195
+  },
+  {
+   "name": "power stations",
+   "wind": 4.3,
+   "pv": 6.1,
+   "battery": 8,
+   "total": 11.31,
+   "cost": {
+    "solar": 2.25,
+    "wind": 5.2,
+    "battery": 0.96,
+    "grid": 2.8,
+    "backup": 0.1
+   },
+   "need": 24.0,
+   "met": 0.951,
+   "backup_twh": 1.18,
+   "peak_gap": 2.16,
+   "spill": 0.254
+  },
+  {
+   "name": "all fuels",
+   "wind": 0.3,
+   "pv": 25.6,
+   "battery": 49,
+   "total": 33.11,
+   "cost": {
+    "solar": 16.88,
+    "wind": 0.0,
+    "battery": 5.88,
+    "grid": 9.0,
+    "backup": 1.36
+   },
+   "need": 44.2,
+   "met": 0.951,
+   "backup_twh": 2.16,
+   "peak_gap": 4.26,
+   "spill": 0.04
+  },
+  {
+   "name": "all fuels",
+   "wind": 2.3,
+   "pv": 21.6,
+   "battery": 40,
+   "total": 30.83,
+   "cost": {
+    "solar": 13.88,
+    "wind": 2.6,
+    "battery": 4.8,
+    "grid": 8.2,
+    "backup": 1.36
+   },
+   "need": 44.2,
+   "met": 0.951,
+   "backup_twh": 2.17,
+   "peak_gap": 4.26,
+   "spill": 0.06
+  },
+  {
+   "name": "all fuels",
+   "wind": 4.3,
+   "pv": 19.1,
+   "battery": 30,
+   "total": 30.16,
+   "cost": {
+    "solar": 12.0,
+    "wind": 5.2,
+    "battery": 3.6,
+    "grid": 8.0,
+    "backup": 1.36
+   },
+   "need": 44.2,
+   "met": 0.951,
+   "backup_twh": 2.15,
+   "peak_gap": 4.26,
+   "spill": 0.122
+  },
+  {
+   "name": "all fuels",
+   "wind": 6.3,
+   "pv": 17.1,
+   "battery": 25,
+   "total": 30.66,
+   "cost": {
+    "solar": 10.5,
+    "wind": 7.8,
+    "battery": 3.0,
+    "grid": 8.0,
+    "backup": 1.36
+   },
+   "need": 44.2,
+   "met": 0.951,
+   "backup_twh": 2.18,
+   "peak_gap": 4.26,
+   "spill": 0.188
+  },
+  {
+   "name": "all fuels",
+   "wind": 8.3,
+   "pv": 15.6,
+   "battery": 22,
+   "total": 31.97,
+   "cost": {
+    "solar": 9.38,
+    "wind": 10.4,
+    "battery": 2.64,
+    "grid": 8.2,
+    "backup": 1.36
+   },
+   "need": 44.2,
+   "met": 0.95,
+   "backup_twh": 2.21,
+   "peak_gap": 4.26,
+   "spill": 0.254
+  },
+  {
+   "name": "all fuels",
+   "wind": 10.3,
+   "pv": 14.6,
+   "battery": 19,
+   "total": 33.86,
+   "cost": {
+    "solar": 8.62,
+    "wind": 13.0,
+    "battery": 2.28,
+    "grid": 8.6,
+    "backup": 1.36
+   },
+   "need": 44.2,
+   "met": 0.95,
+   "backup_twh": 2.19,
+   "peak_gap": 4.26,
+   "spill": 0.32
+  },
+  {
+   "name": "dear 0.3",
+   "wind": 0.3,
+   "pv": 25.6,
+   "battery": 49,
+   "total": 44.07,
+   "cost": {
+    "solar": 21.38,
+    "wind": 0.0,
+    "battery": 7.84,
+    "grid": 13.5,
+    "backup": 1.36
+   },
+   "need": 44.2,
+   "met": 0.951,
+   "backup_twh": 2.16,
+   "peak_gap": 4.26,
+   "spill": 0.04
+  },
+  {
+   "name": "cheap 0.3",
+   "wind": 0.3,
+   "pv": 25.1,
+   "battery": 54,
+   "total": 24.65,
+   "cost": {
+    "solar": 13.2,
+    "wind": 0.0,
+    "battery": 4.59,
+    "grid": 5.5,
+    "backup": 1.36
+   },
+   "need": 44.2,
+   "met": 0.95,
+   "backup_twh": 2.2,
+   "peak_gap": 4.26,
+   "spill": 0.025
+  },
+  {
+   "name": "dry 0.3",
+   "wind": 0.3,
+   "pv": 26.6,
+   "battery": 53,
+   "total": 34.74,
+   "cost": {
+    "solar": 17.62,
+    "wind": 0.0,
+    "battery": 6.36,
+    "grid": 9.4,
+    "backup": 1.36
+   },
+   "need": 44.2,
+   "met": 0.951,
+   "backup_twh": 2.18,
+   "peak_gap": 4.26,
+   "spill": 0.04
+  },
+  {
+   "name": "night 0.3",
+   "wind": 0.3,
+   "pv": 25.6,
+   "battery": 68,
+   "total": 36.01,
+   "cost": {
+    "solar": 16.88,
+    "wind": 0.0,
+    "battery": 8.16,
+    "grid": 9.0,
+    "backup": 1.98
+   },
+   "need": 44.2,
+   "met": 0.95,
+   "backup_twh": 2.21,
+   "peak_gap": 5.29,
+   "spill": 0.029
+  },
+  {
+   "name": "99% 0.3",
+   "wind": 0.3,
+   "pv": 31.1,
+   "battery": 58,
+   "total": 40.48,
+   "cost": {
+    "solar": 21.0,
+    "wind": 0.0,
+    "battery": 6.96,
+    "grid": 11.2,
+    "backup": 1.32
+   },
+   "need": 44.2,
+   "met": 0.99,
+   "backup_twh": 0.43,
+   "peak_gap": 4.2,
+   "spill": 0.157
+  },
+  {
+   "name": "dear 4.3",
+   "wind": 4.3,
+   "pv": 19.1,
+   "battery": 30,
+   "total": 40.16,
+   "cost": {
+    "solar": 15.2,
+    "wind": 6.8,
+    "battery": 4.8,
+    "grid": 12.0,
+    "backup": 1.36
+   },
+   "need": 44.2,
+   "met": 0.951,
+   "backup_twh": 2.15,
+   "peak_gap": 4.26,
+   "spill": 0.122
+  },
+  {
+   "name": "cheap 4.3",
+   "wind": 4.3,
+   "pv": 19.1,
+   "battery": 30,
+   "total": 22.43,
+   "cost": {
+    "solar": 9.6,
+    "wind": 3.92,
+    "battery": 2.55,
+    "grid": 5.0,
+    "backup": 1.36
+   },
+   "need": 44.2,
+   "met": 0.951,
+   "backup_twh": 2.15,
+   "peak_gap": 4.26,
+   "spill": 0.122
+  },
+  {
+   "name": "dry 4.3",
+   "wind": 4.3,
+   "pv": 20.1,
+   "battery": 36,
+   "total": 32.03,
+   "cost": {
+    "solar": 12.75,
+    "wind": 5.2,
+    "battery": 4.32,
+    "grid": 8.4,
+    "backup": 1.36
+   },
+   "need": 44.2,
+   "met": 0.95,
+   "backup_twh": 2.21,
+   "peak_gap": 4.26,
+   "spill": 0.119
+  },
+  {
+   "name": "night 4.3",
+   "wind": 4.3,
+   "pv": 19.1,
+   "battery": 49,
+   "total": 33.15,
+   "cost": {
+    "solar": 12.0,
+    "wind": 5.2,
+    "battery": 5.88,
+    "grid": 8.0,
+    "backup": 2.07
+   },
+   "need": 44.2,
+   "met": 0.95,
+   "backup_twh": 2.21,
+   "peak_gap": 5.44,
+   "spill": 0.111
+  },
+  {
+   "name": "99% 4.3",
+   "wind": 4.3,
+   "pv": 23.6,
+   "battery": 43,
+   "total": 36.89,
+   "cost": {
+    "solar": 15.38,
+    "wind": 5.2,
+    "battery": 5.16,
+    "grid": 9.8,
+    "backup": 1.36
+   },
+   "need": 44.2,
+   "met": 0.99,
+   "backup_twh": 0.44,
+   "peak_gap": 4.26,
+   "spill": 0.201
+  }
+ ],
+ "sun_cf": [
+  0.158,
+  0.18,
+  0.193,
+  0.192,
+  0.169,
+  0.176,
+  0.17,
+  0.181,
+  0.179,
+  0.156,
+  0.141,
+  0.134
+ ],
+ "wind_cf": [
+  0.312,
+  0.298,
+  0.172,
+  0.08,
+  0.457,
+  0.58,
+  0.551,
+  0.463,
+  0.582,
+  0.203,
+  0.205,
+  0.349
+ ],
+ "sun_hour": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.006,
+  0.09,
+  0.234,
+  0.371,
+  0.479,
+  0.543,
+  0.562,
+  0.539,
+  0.474,
+  0.377,
+  0.25,
+  0.115,
+  0.014,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "wind_hour": [
+  0.404,
+  0.402,
+  0.389,
+  0.37,
+  0.349,
+  0.329,
+  0.307,
+  0.313,
+  0.326,
+  0.33,
+  0.331,
+  0.332,
+  0.334,
+  0.337,
+  0.339,
+  0.341,
+  0.341,
+  0.347,
+  0.357,
+  0.368,
+  0.38,
+  0.39,
+  0.397,
+  0.403
+ ],
+ "months_sun": [
+  [
+   3.011,
+   0.07,
+   0.542,
+   0.276
+  ],
+  [
+   3.13,
+   0.061,
+   0.43,
+   0.111
+  ],
+  [
+   3.672,
+   0.038,
+   0.472,
+   0.038
+  ],
+  [
+   3.542,
+   0.017,
+   0.419,
+   0.045
+  ],
+  [
+   3.222,
+   0.102,
+   0.531,
+   0.127
+  ],
+  [
+   3.244,
+   0.125,
+   0.453,
+   0.036
+  ],
+  [
+   3.247,
+   0.123,
+   0.541,
+   0.052
+  ],
+  [
+   3.455,
+   0.103,
+   0.49,
+   0.021
+  ],
+  [
+   3.291,
+   0.126,
+   0.461,
+   0.043
+  ],
+  [
+   2.976,
+   0.045,
+   0.559,
+   0.274
+  ],
+  [
+   2.603,
+   0.044,
+   0.546,
+   0.505
+  ],
+  [
+   2.55,
+   0.078,
+   0.557,
+   0.632
+  ]
+ ],
+ "months_both": [
+  [
+   2.246,
+   0.999,
+   0.541,
+   0.106
+  ],
+  [
+   2.335,
+   0.871,
+   0.468,
+   0.037
+  ],
+  [
+   2.74,
+   0.55,
+   0.533,
+   0.148
+  ],
+  [
+   2.643,
+   0.248,
+   0.562,
+   0.304
+  ],
+  [
+   2.404,
+   1.462,
+   0.479,
+   0.169
+  ],
+  [
+   2.42,
+   1.797,
+   0.408,
+   0.009
+  ],
+  [
+   2.423,
+   1.764,
+   0.463,
+   0.043
+  ],
+  [
+   2.578,
+   1.48,
+   0.479,
+   0.019
+  ],
+  [
+   2.456,
+   1.801,
+   0.389,
+   0.016
+  ],
+  [
+   2.22,
+   0.651,
+   0.54,
+   0.472
+  ],
+  [
+   1.942,
+   0.634,
+   0.548,
+   0.564
+  ],
+  [
+   1.903,
+   1.118,
+   0.54,
+   0.271
+  ]
+ ],
+ "month_need": [
+  3.753,
+  3.43,
+  3.753,
+  3.632,
+  3.753,
+  3.632,
+  3.753,
+  3.753,
+  3.632,
+  3.753,
+  3.632,
+  3.753
+ ],
+ "phases": [
+  {
+   "year": 1,
+   "solar": 4.6,
+   "wind": 0.4,
+   "battery": 4,
+   "switched": 0,
+   "need": 19.6,
+   "fuel_twh": 4.8,
+   "fuel_share": 0.245,
+   "spill": 0.0,
+   "cost": {
+    "solar": 1.21,
+    "wind": 0.13,
+    "battery": 0.58,
+    "grid": 0.64,
+    "backup": 0
+   },
+   "spent": 2.6
+  },
+  {
+   "year": 2,
+   "solar": 7.1,
+   "wind": 0.8,
+   "battery": 9,
+   "switched": 0.05,
+   "need": 21.7,
+   "fuel_twh": 2.4,
+   "fuel_share": 0.112,
+   "spill": 0.02,
+   "cost": {
+    "solar": 1.95,
+    "wind": 0.52,
+    "battery": 0.68,
+    "grid": 1.16,
+    "backup": 0
+   },
+   "spent": 4.3
+  },
+  {
+   "year": 3,
+   "solar": 10.1,
+   "wind": 1.6,
+   "battery": 15,
+   "switched": 0.2,
+   "need": 25.7,
+   "fuel_twh": 1.3,
+   "fuel_share": 0.049,
+   "spill": 0.08,
+   "cost": {
+    "solar": 2.27,
+    "wind": 1.04,
+    "battery": 0.75,
+    "grid": 1.52,
+    "backup": 0.45
+   },
+   "spent": 6.0
+  },
+  {
+   "year": 4,
+   "solar": 14.1,
+   "wind": 2.8,
+   "battery": 22,
+   "switched": 0.5,
+   "need": 33.0,
+   "fuel_twh": 1.2,
+   "fuel_share": 0.037,
+   "spill": 0.12,
+   "cost": {
+    "solar": 2.94,
+    "wind": 1.56,
+    "battery": 0.81,
+    "grid": 2.08,
+    "backup": 0.45
+   },
+   "spent": 7.8
+  },
+  {
+   "year": 5,
+   "solar": 19.1,
+   "wind": 4.3,
+   "battery": 30,
+   "switched": 1,
+   "need": 44.2,
+   "fuel_twh": 2.2,
+   "fuel_share": 0.049,
+   "spill": 0.12,
+   "cost": {
+    "solar": 3.6,
+    "wind": 1.95,
+    "battery": 0.84,
+    "grid": 2.6,
+    "backup": 0.45
+   },
+   "spent": 9.4
+  }
+ ]
+}

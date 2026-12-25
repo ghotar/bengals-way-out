@@ -14,6 +14,8 @@ The license of this folder covers our code and our own work. The underlying figu
 | Herdt and Capule 1983; Dalrymple 1986; World Bank 1976; Visva-Bharati study 176; Sri Lanka Department of Agriculture | New rice varieties and West Bengal's yields (`data/rice-varieties.csv`, `data/west-bengal-rice-yield.csv`) | Cite the reports |
 | FAO, through Our World in Data | Rice yields in 16 countries, 2000 to 2024 (`data/rice-yields-16-countries.csv`) | CC BY 4.0 |
 | *The Economic Weekly*, 1952 to 1962 | Figures cited from single articles (`data/economic-weekly-findings.csv`) | The articles belong to EPW and are not copied here. Read them at epw.in |
+| NASA POWER, power.larc.nasa.gov | Hourly sunshine, temperature and wind in Sri Lanka, 2022 to 2024 (`studies/sri-lanka-sun-wind/`) | Free to use. Cite NASA POWER |
+| Ceylon Electricity Board plan 2025-2044; Sri Lanka Energy Balance 2023; IRENA costs for 2025 | Inputs to the sun and wind plan | Cite the publishers. The reports are not copied here |
 | V-Dem, through Our World in Data | Democracy index on the Sri Lanka tab | Cite V-Dem |
 | Natural Earth | Map outline | Public domain |
 | UN World Urbanization Prospects | City sizes | See the UN terms |
